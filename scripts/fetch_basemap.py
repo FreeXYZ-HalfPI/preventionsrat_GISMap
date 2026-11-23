@@ -50,6 +50,6 @@ if __name__ == "__main__":
     for n, q in LAYERS.items():
         f = cache / f"{n}.json"
         if not f.exists():
-            f.write_text(json.dumps(fetch(n, q), separators=(",", ":"), ensure_ascii=False))
-        base[n] = json.loads(f.read_text())
-    (OUT / "basemap.json").write_text(json.dumps(base, separators=(",", ":"), ensure_ascii=False))
+            f.write_text(json.dumps(fetch(n, q), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+        base[n] = json.loads(f.read_text(encoding="utf-8"))
+    (OUT / "basemap.json").write_text(json.dumps(base, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

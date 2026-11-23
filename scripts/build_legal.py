@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS = (ROOT / "src" / "fonts.css").read_text().replace("__ROOT__", "") + """
+CSS = (ROOT / "src" / "fonts.css").read_text(encoding="utf-8").replace("__ROOT__", "") + """
 :root { --paper:#f3f5f9; --panel:#fff; --ink:#141d2b; --ink-2:#46546a; --line:#d5dce8; --accent:#3446b0; --mark:#ffe58a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#0e1622; --panel:#162030; --ink:#e8eef7; --ink-2:#a3b3c9; --line:#27364b; --accent:#8fa3ff; --mark:#6b5a12; } }
 * { box-sizing: border-box; }
@@ -35,7 +35,7 @@ def page(title, body):
             f'<nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutzerklärung</a><a href="index.html">Zur Karte</a></nav>\n</main>\n</body>\n</html>\n')
 
 def build():
-    L = json.loads((ROOT / "config" / "legal.json").read_text())
+    L = json.loads((ROOT / "config" / "legal.json").read_text(encoding="utf-8"))
     name, strasse, ort, mail = val(L, "name"), val(L, "strasse"), val(L, "plz_ort"), val(L, "email")
     tel = val(L, "telefon", optional=True)
     tel_line = f"<br>Telefon: {tel}" if tel else ""
@@ -81,8 +81,8 @@ def build():
 <p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Wenden Sie sich dafür an die oben genannte Adresse. Sie können sich außerdem bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
 <p class="note">Stand: {stand}</p>"""
 
-    (ROOT / "impressum.html").write_text(page("Impressum", impressum))
-    (ROOT / "datenschutz.html").write_text(page("Datenschutzerklärung", datenschutz))
+    (ROOT / "impressum.html").write_text(page("Impressum", impressum), encoding="utf-8")
+    (ROOT / "datenschutz.html").write_text(page("Datenschutzerklärung", datenschutz), encoding="utf-8")
     missing = [k for k in ("name", "strasse", "plz_ort", "email") if L.get(k, "").strip().startswith("[") or not L.get(k, "").strip()]
     print("impressum.html, datenschutz.html" + (f"  ACHTUNG, unausgefüllt in config/legal.json: {', '.join(missing)}" if missing else ""))
 

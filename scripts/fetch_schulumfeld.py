@@ -24,7 +24,7 @@ def main():
             "lat": e.get("lat") or e.get("center", {}).get("lat"),
             "lon": e.get("lon") or e.get("center", {}).get("lon")} for e in d["elements"]]
     (OUT / "schulumfeld.json").write_text(json.dumps(
-        {"fetched": datetime.date.today().isoformat(), "elements": els}, ensure_ascii=False))
+        {"fetched": datetime.date.today().isoformat(), "elements": els}, ensure_ascii=False), encoding="utf-8")
     print(len(els), "elements")
 
 

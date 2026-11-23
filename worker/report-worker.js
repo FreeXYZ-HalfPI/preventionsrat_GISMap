@@ -22,6 +22,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "POST" || req.headers.get("Origin") !== env.ORIGIN) return out({ error: "forbidden" }, 403);
     let m; try { m = await req.json(); } catch { return out({ error: "bad json" }, 400); }
+    if (!m || typeof m !== "object" || Array.isArray(m)) return out({ error: "bad json" }, 400);
     if (m.website) return out({ number: 0 });                       // Honeypot: Bots füllen das Feld aus
     const [s, w, n, e] = bbox(env), lat = Number(m.lat), lon = Number(m.lon), text = safe(clip(m.beschreibung, 1500));
     if (!THEMEN.includes(m.thema) || !SEIT.includes(m.seit_wann || "") || text.length < 10 || !(lat > s && lat < n && lon > w && lon < e)) return out({ error: "invalid" }, 422);

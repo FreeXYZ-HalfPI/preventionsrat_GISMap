@@ -58,7 +58,7 @@ MAJOR = {"primary", "secondary", "tertiary"}
 
 
 def main():
-    load = lambda n: json.loads((DATA / n).read_text())
+    load = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))
     pois = load("pois.geojson")["features"]
     unlit = load("unlit_paths.geojson")
     bounds = load("boundaries.geojson")
@@ -171,9 +171,9 @@ def main():
             "naehe": {t: sum(1 for tt, _ in hits if tt == t) for t in ("Schule", "Kita", "Spielplatz", "Haltestelle")},
             "orte": names[:5],
         })
-    res = {"updated": json.loads((DATA / "meta.json").read_text())["fetched"], "has_street_context": bool(ctx),
+    res = {"updated": json.loads((DATA / "meta.json").read_text(encoding="utf-8"))["fetched"], "has_street_context": bool(ctx),
            "schools": out_schools, "hotspots": hotspots}
-    (DATA / "schulwege.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (DATA / "schulwege.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     for s in out_schools:
         print(s["punkte"], s["pruefbedarf"], s["name"], s["unbeleuchtet_m"], s.get("hauptstrassen"), s.get("querungshilfen"))
     for h in hotspots:

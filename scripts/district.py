@@ -3,7 +3,7 @@ import json, os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = json.loads((ROOT / "config" / "districts.json").read_text())
+CONFIG = json.loads((ROOT / "config" / "districts.json").read_text(encoding="utf-8"))
 CONFIG = {k: v for k, v in CONFIG.items() if not k.startswith("_")}
 SLUG = os.environ.get("DISTRICT", "buchholz-kleefeld")
 D = CONFIG[SLUG]

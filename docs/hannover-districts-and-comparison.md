@@ -98,7 +98,7 @@ Companion to `research-switzerland-denmark.md`.
 - Termine Stadtbezirksrat: https://e-government.hannover-stadt.de/lhhsimwebre.nsf/Termine.xsp?view=TermineSTBR03
 - Antrag Beleuchtung Peter-Strasser-Allee (Drucksache 0057/2026): https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/0057-2026
 - Polizeistation Sahlkamp/Vahrenheide (Kleine Anfrage): https://kleineanfragen.de/niedersachsen/18/839-polizeistation-sahlkamp-vahrenheide.pdf
-- AfD-Fraktion: Bezirksrat Bothfeld-Vahrenheide (list of motions): https://www.afd-fraktion-hannover.de/stadtbezirksraete/bezirksrat-bothfeld-vahrenheide
+- AfD-Fraktion: Bezirksrat Bothfeld-Vahrenheide (list of motions; site unreachable when checked on 23 Nov 2026): https://www.afd-fraktion-hannover.de/stadtbezirksraete/bezirksrat-bothfeld-vahrenheide
 - Sicherheitsbericht 2025: https://www.hannover.de/content/download/1071587/file/Sicherheitsbericht%202025.pdf
 - Quartiersmanagement Hannover: https://www.hannover.de/Leben-in-der-Region-Hannover/Politik/B%C3%BCrgerbeteiligung-Engagement/Ehrenamt/Engagieren-bei-der-Stadt-Hannover/Soziales/Quartiersmanagement
 - Beteiligung vor Ort: https://www.hannover.de/Leben-in-der-Region-Hannover/Politik/Bürgerbeteiligung-Engagement/Informationsportal-Beteiligung/Beteiligung-vor-Ort
@@ -108,6 +108,6 @@ Companion to `research-switzerland-denmark.md`.
 - Neuer Fußgängerüberweg Feldbuschwende (2025): https://www.hannover.de/Service/Presse-Medien/Landeshauptstadt-Hannover/Meldungsarchiv-für-das-Jahr-2025/Neuer-Fußgängerüberweg-vor-der-Grundschule-Feldbuschwende
 - Stadtbezirksmanagement Südstadt-Bult / Linden-Limmer / Ricklingen (district pages on hannover.de)
 - Mobile Sicherheitskonferenz Ricklingen: https://www.hannover.de/Service/Presse-Medien/Landeshauptstadt-Hannover/Aktuelle-Meldungen-und-Veranstaltungen/Mobile-Sicherheitskonferenz-in-Ricklingen
-- Wahlbericht Kommunalwahl 2026 (not readable): https://www.hannover.de/content/download/1081937/file/Wahlbericht%20Kommunalwahl%202026%20Band%203%20-%20Wahl%20des%20OB,%20Rates%20und%20der%20Stadtbezirksr%C3%A4te%20der%20LHH.pdf
+- Wahlbericht Kommunalwahl 2026 (link returns 404 as of 23 Nov 2026, find the current file on hannover.de): https://www.hannover.de/content/download/1081937/file/Wahlbericht%20Kommunalwahl%202026%20Band%203%20-%20Wahl%20des%20OB,%20Rates%20und%20der%20Stadtbezirksr%C3%A4te%20der%20LHH.pdf
 - Safetipin: https://safetipin.com/ and https://unhabitat.org/public-spaces-for-safer-cities-for-women and https://blogs.adb.org/blog/using-data-improve-womens-safety-cities-transport
 - Decidim Barcelona participatory budgets 2020 to 2023: https://decidim.org/case-studies/barcelona-budgeting/

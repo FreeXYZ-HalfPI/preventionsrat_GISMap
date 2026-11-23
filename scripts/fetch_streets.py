@@ -38,7 +38,7 @@ def main():
         if ang < -90: ang += 180
         total = sum(math.hypot((q[0] - p[0]) * KX, (q[1] - p[1]) * KY) for _, g in ways for p, q in zip(g, g[1:]))
         out.append([name, round((a[1] + b[1]) / 2, 5), round((a[0] + b[0]) / 2, 5), round(-ang), min(RANK[h] for h, _ in ways), round(total)])
-    (OUT / "street_labels.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    (OUT / "street_labels.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(len(out), "streets")
 
 

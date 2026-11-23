@@ -129,7 +129,7 @@ Switzerland
 - Kanton Zürich: Initiativen, Referenden, Anfragerecht: https://www.zh.ch/de/politik-staat/wahlen-abstimmungen/initiativen-referenden-anfragerecht.html
 - Gemeinde Unterentfelden: Politische Rechte (Aargau): https://www.unterentfelden.ch/public/upload/assets/3357/230620_Politische%20Rechte%202.%20Auflage.pdf?fp=1
 - VCS Schulwegstudie 2026, Executive Summary: https://www.verkehrsclub.ch/assets/files/Kampagnen/Schulwege/Schulwegstudie-2026/Executive-Summary-Schulwegstudie-DE.pdf
-- VCS: Sicher in den Kindergarten zur Schule: https://www.verkehrsclub.ch/fileadmin/user_upload/30_ratgeber/41_schule/SicherIndenKindergartenZurSchule_2017_d.pdf
+- VCS: Sicher in den Kindergarten zur Schule: https://www.verkehrsclub.ch/fileadmin/user_upload/30_ratgeber/41_schule/SicherIndenKindergartenZurSchule_2017_d.pdf (Link 404, geprüft 23.11.2026)
 - Kanton Zürich: Regierungsratsbeschluss 2025/502 (Fussgängerstreifen): https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2025/502/RRB-2025-0502.pdf
 - Kanton Zürich: Schulbeginn 2024 Kontrollen: https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2024/08/240821f_schulbeginn_kontrolle1.html
 - Winterthur: Parlament-Dokument zu Tempo 30 an Schulen: https://parlament.winterthur.ch/_doc/3446771
@@ -137,9 +137,9 @@ Switzerland
 Denmark
 - Københavns Kommune: Tryghedsundersøgelse (several years, incl. 2023 lighting analysis, link not readable): https://www.kk.dk/sites/default/files/2025-05/Tryghedsunders%C3%B8gelse%202023%20-%20De%20dybdeg%C3%A5ende%20analyser.PDF
 - Frederiksberg Kommune: Tryghedsundersøgelse 2025: https://backoffice.frederiksberg.dk/media/524foipl/frederiksberg-kommunes-tryghedsundersoegelse-2025.pdf
-- Socialstyrelsen / Boligstyrelsen: Lys på livet, liv og tryghed gennem nyt lys: https://socialstyrelsen.dk/Media/638255272920924903/Lys på livet - liv og tryghed gennem nyt lys.pdf
+- Socialstyrelsen / Boligstyrelsen: Lys på livet, liv og tryghed gennem nyt lys: https://socialstyrelsen.dk/Media/638255272920924903/Lys%20p%C3%A5%20livet%20-%20liv%20og%20tryghed%20gennem%20nyt%20lys.pdf (Link 404, geprüft 23.11.2026)
 - Bo Trygt / DKR: Skræddersyet tryghed: https://dkr.dk/media/7253/2-skraeddersyet-tryghed.pdf
-- Referat fra tryghedsvandring Energivej (Randers Bolig, 2026): https://randersbolig.dk/Media/56072/Referat fra tryghedsvandring Energivej 20. april 2026.pdf
+- Referat fra tryghedsvandring Energivej (Randers Bolig, 2026): https://randersbolig.dk/Media/56072/Referat%20fra%20tryghedsvandring%20Energivej%2020.%20april%202026.pdf (Link 404, geprüft 23.11.2026)
 - VIVE: SSP-samarbejdet: https://vive.dk/da/udgivelser/ssp-samarbejdet-rv7l9oxn
 - Justitsministeriet: Ny og fælles ramme for SSP-samarbejdet: https://www.justitsministeriet.dk/wp-content/uploads/2020/12/Ny-og-faelles-ramme-for-SSP-samarbejdet.pdf
 - Altinget: Københavnerforslagene er kommet skidt fra start: https://www.altinget.dk/civilsamfund/artikel/koebenhavnerforslagene-er-kommet-skidt-fra-start-flere-partier-toever-dog-med-at-goere-det-lettere-for-dem-at-naa-raadhuset

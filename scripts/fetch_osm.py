@@ -153,6 +153,7 @@ if __name__ == "__main__":
     for name, fn in [("boundaries", boundaries), ("pois", pois), ("unlit_paths", unlit_paths)]:
         if only and name not in only:
             continue
-        (OUT / f"{name}.geojson").write_text(json.dumps(fn(), ensure_ascii=False))
+        (OUT / f"{name}.geojson").write_text(json.dumps(fn(), ensure_ascii=False), encoding="utf-8")
         print("wrote", name, flush=True)
-    (OUT / "meta.json").write_text(json.dumps({"fetched": time.strftime("%Y-%m-%d")}))
+    if not only:   # Stand nur bei vollständigem Abruf setzen, sonst wirkt ein Teilabruf wie frische Daten
+        (OUT / "meta.json").write_text(json.dumps({"fetched": time.strftime("%Y-%m-%d")}), encoding="utf-8")

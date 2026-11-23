@@ -75,7 +75,7 @@ def build(slug, cfg, all_cfg):
     here = (ROOT / cfg["out"]).parent
     district = {k: cfg[k] for k in ("name", "nr", "home_view", "praeventionsrat", "polizeistation", "has_proposal", "has_kennzahlen")}
     district["report_api"] = cfg.get("report_api", "")
-    legal = json.loads((ROOT / "config" / "legal.json").read_text())
+    legal = json.loads((ROOT / "config" / "legal.json").read_text(encoding="utf-8"))
     district["kontakt"] = legal["email"].strip() if EMAIL.match(legal["email"].strip()) else ""
     district["report_mode"] = cfg.get("report_mode", "")
     district["slug"] = slug
@@ -93,30 +93,30 @@ def build(slug, cfg, all_cfg):
         "kennzahlen": load("kennzahlen.json"),
         "basemap": pack_basemap(load("basemap.json")),
     }
-    html = (SRC / "map.template.html").read_text()
+    html = (SRC / "map.template.html").read_text(encoding="utf-8")
     root = os.path.relpath(ROOT, (ROOT / cfg["out"]).parent).replace(os.sep, "/")
     root = "" if root == "." else root + "/"
-    html = html.replace("/*__LEAFLET_CSS__*/", (SRC / "leaflet-1.9.4.css").read_text())
-    html = html.replace("/*__FONTS_CSS__*/", (SRC / "fonts.css").read_text().replace("__ROOT__", root))
-    html = html.replace("/*__LEAFLET_JS__*/", (SRC / "leaflet-1.9.4.min.js").read_text())
+    html = html.replace("/*__LEAFLET_CSS__*/", (SRC / "leaflet-1.9.4.css").read_text(encoding="utf-8"))
+    html = html.replace("/*__FONTS_CSS__*/", (SRC / "fonts.css").read_text(encoding="utf-8").replace("__ROOT__", root))
+    html = html.replace("/*__LEAFLET_JS__*/", (SRC / "leaflet-1.9.4.min.js").read_text(encoding="utf-8"))
     html = html.replace("__ROOT__", root)
     html = html.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     if slug == "buchholz-kleefeld":
         # Fragment for claude.ai Artifacts (they add the document skeleton themselves)
         (ROOT / "build").mkdir(exist_ok=True)
-        (ROOT / "build" / "artifact.html").write_text(html)
+        (ROOT / "build" / "artifact.html").write_text(html, encoding="utf-8")
     # Full document for GitHub Pages / any static host
     page = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<style>body{margin:0}</style>\n</head>\n<body>\n' + html + '\n</body>\n</html>\n')
     out = ROOT / cfg["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     print(f"{cfg['out']} {len(page) / 1e6:.1f} MB, {len(pois['features'])} places")
 
 
 def main():
-    cfg = json.loads((ROOT / "config" / "districts.json").read_text())
+    cfg = json.loads((ROOT / "config" / "districts.json").read_text(encoding="utf-8"))
     cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
     only = os.environ.get("DISTRICT")
     # "enabled": false in config/districts.json hides a district from the public build;
