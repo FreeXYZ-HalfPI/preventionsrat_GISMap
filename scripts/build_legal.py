@@ -9,9 +9,9 @@ CSS = (ROOT / "src" / "fonts.css").read_text(encoding="utf-8").replace("__ROOT__
 :root { --paper:#f3f5f9; --panel:#fff; --ink:#141d2b; --ink-2:#46546a; --line:#d5dce8; --accent:#3446b0; --mark:#ffe58a; }
 @media (prefers-color-scheme: dark) { :root { --paper:#0e1622; --panel:#162030; --ink:#e8eef7; --ink-2:#a3b3c9; --line:#27364b; --accent:#8fa3ff; --mark:#6b5a12; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 "Source Sans 3", system-ui, sans-serif; }
 main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
-h1, h2 { font-family: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif; line-height: 1.2; }
+h1, h2 { font-family: "Merriweather", Georgia, serif; line-height: 1.2; }
 h1 { font-size: 30px; margin: 16px 0 8px; } h2 { font-size: 21px; margin: 32px 0 6px; }
 a { color: var(--accent); font-weight: 700; }
 .back { display: inline-block; min-height: 44px; line-height: 44px; }

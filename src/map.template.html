@@ -1,56 +1,139 @@
 <title>Präventionsatlas Buchholz-Kleefeld · Entwurf, nicht offiziell</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>/*__FONTS_CSS__*/</style>
+<style>/*__FONTS_CSS__*/
+/* ===== v4: Gestaltung für alle ab 50: große Schrift, warme Farben, Symbole statt Farben ===== */
+html { font-size: 18px; }
+body { font-size: 1rem; line-height: 1.55; font-family: var(--font-body); }
+.app { grid-template-columns: 420px 1fr; }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } }
+h1, .dtitle, .proposal h2, .proposal h3, .wiz h2, .pop-name, .about h3, .issue h3, .school h3 { font-family: var(--font-display); }
+h1, .dtitle { font-weight: 900; font-size: 24px; line-height: 1.15; }
+.eyebrow { font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
+.panel { box-shadow: 2px 0 14px rgba(23, 34, 46, .08); }
+.panel-head { padding-block: 16px 0; gap: 8px 10px; }
+.panel-body { padding-block: 16px 28px; gap: 18px; }
+.hero { font-size: 17px; line-height: 1.45; color: var(--ink); }
+.note, .foot, .meta, .issue p, .pill, .cat .nm small, .stat span, .proposal li, .about li { font-size: 15.5px; }
+.group-label { font-family: var(--font-body); font-weight: 700; font-size: 15px; letter-spacing: .05em; }
+.callout { font-size: 16px; }
+
+/* Reiter */
+.tabs { margin-top: 6px; }
+.tabs button { font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0; color: var(--ink-2); padding: 9px 2px 8px; gap: 3px; border-bottom-width: 4px; }
+.tabs button[aria-selected="true"] { color: var(--accent); }
+.tabs .ti { opacity: 1; line-height: 0; }
+.tabs .ti svg { width: 26px; height: 26px; }
+.tool-btn { width: 44px; height: 44px; font-size: 22px; }
+.draft-pill { font-size: 13px; }
+
+/* Buttons, Eingabe */
+.btn { font-size: 17px; font-weight: 700; min-height: 48px; border-radius: 12px; }
+.btn.small { font-size: 15px; min-height: 40px; }
+.search { font: inherit; font-size: 18px; min-height: 52px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); }
+.search:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.seg button { font-size: 16px; min-height: 44px; padding: 8px 15px; border-width: 2px; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+/* Orte: Kopf mit Suche und Mehrfachauswahl */
+.orte-top { display: grid; gap: 12px; padding-bottom: 12px; position: sticky; top: -16px; margin-top: -16px; padding-top: 16px; background: var(--panel); z-index: 5; border-bottom: 1px solid var(--line); }
+.pick-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--accent); border-radius: 14px; cursor: pointer; }
+.pick-btn:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); }
+.pick-main { flex: 1; display: grid; gap: 1px; min-width: 0; }
+.pick-main b { font-size: 18px; }
+.pick-main small { font-size: 15px; color: var(--ink-2); }
+.pick-icons { display: flex; flex-wrap: wrap; gap: 3px; max-width: 84px; justify-content: flex-end; color: var(--accent); }
+.pick-icons .si { display: grid; place-items: center; width: 22px; height: 22px; }
+.pick-btn .chev { font-size: 18px; color: var(--accent); transition: transform .15s; }
+.pick-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.pick-panel { display: grid; gap: 14px; padding: 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel); max-height: min(60vh, 520px); overflow-y: auto; }
+.pick-fam h4 { margin: 0 0 8px; font-family: var(--font-body); font-size: 15px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pick-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tile { position: relative; display: grid; grid-template-columns: 36px 1fr 28px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; min-height: 62px; padding: 8px 12px; font: inherit; color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.tile .ic { grid-row: span 2; color: var(--ink-2); }
+.tile .tl { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.tile .tc { font-size: 14px; color: var(--ink-2); }
+.tile .tick { grid-column: 3; grid-row: 1 / span 2; font-weight: 900; color: var(--accent-ink); opacity: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 15px; }
+.tile[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.tile[aria-pressed="true"] .ic { color: var(--accent); }
+.tile[aria-pressed="true"] .tick { opacity: 1; }
+.tile:hover { border-color: var(--accent); }
+.pick-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: sticky; bottom: -14px; background: var(--panel); padding-top: 8px; }
+.pick-actions .btn { margin-left: auto; min-width: 110px; }
+.link { font: inherit; font-size: 16px; color: var(--accent); background: none; border: 0; padding: 8px 0; min-height: 44px; text-decoration: underline; cursor: pointer; }
+.orte-sum { font-family: var(--font-display); font-size: 17px; }
+.orte-reset { font-size: 15.5px; }
+
+/* Ergebnisliste */
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plist li button { width: 100%; display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 60px; cursor: pointer; }
+.plist li button:hover, .plist li button:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--panel)); }
+.rico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--pin-bg); color: var(--pin-ink); }
+.plist .t { font-weight: 700; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.plist .t small { display: block; font-weight: 400; font-size: 15px; color: var(--ink-2); margin-top: 1px; }
+.plist .more button { justify-content: center; display: flex; font-weight: 700; color: var(--accent); border-style: dashed; }
+.plist .empty { padding: 14px; border: 2px dashed var(--line); border-radius: 12px; font-size: 16.5px; }
+.plist .empty .row { margin-top: 10px; }
+
+/* Symbole auf der Karte */
+.pin-wrap { background: none; border: 0; }
+.cpin { display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: var(--pin-bg); color: var(--pin-ink); border: 3px solid var(--panel); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+.cpin.sm { width: 24px; height: 24px; border-width: 2px; }
+.cpin svg { display: block; }
+.pop-cat { display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 14px; letter-spacing: .05em; color: var(--accent); }
+.leaflet-popup-content { font-size: 16px; }
+.pop-name { font-size: 19px; }
+
+/* Kartenwerkzeuge größer */
+.map-tools .tool { width: 48px; height: 48px; }
+.leaflet-bar a { width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: 20px; }
+.report-fab { font-size: 17px; padding: 12px 20px; }
+.where { font-size: 16px; }
+</style>
 <style>/*__LEAFLET_CSS__*/</style>
 <style>/*__MAPLIBRE_CSS__*/</style>
 <style>
 /* Layout: full-height map, docked side panel (desktop) / pull-up sheet (phone). Palette: cool indigo on blue-grey paper, category hues tuned for both themes. */
 :root {
-  --paper: #f3f5f9;
-  --panel: #ffffff;
-  --ink: #141d2b;
-  --ink-2: #46546a;
-  --line: #d5dce8;
-  --accent: #3446b0;
+  --paper: #f7f3ea;
+  --panel: #fffdf9;
+  --ink: #17222e;
+  --ink-2: #475262;
+  --line: #d8cfbd;
+  --accent: #0b6a73;
   --accent-ink: #ffffff;
-  --map-bg: #edf0f6;
-  --map-road: #ffffff;
-  --map-road-major: #f2e2b4;
-  --map-road-edge: #c3cad8;
-  --map-path: #a9b2c2;
-  --map-building: #dde1ea;
-  --map-green: #cde4d4;
-  --map-forest: #b6d8c2;
-  --map-water: #a6cbea;
-  --map-rail: #8b93a3;
-  --map-boundary: #3446b0;
+  --pin-bg: #17323f; --pin-ink: #ffffff;
+  --map-bg: #efeadc;
+  --map-road: #fffdf7;
+  --map-road-major: #f3d98b;
+  --map-road-edge: #cfc6b2;
+  --map-path: #b3aa95;
+  --map-building: #e1d9c6;
+  --map-green: #cfe0bd;
+  --map-forest: #b9d3a6;
+  --map-water: #a8cde0;
+  --map-rail: #8c8676;
+  --map-boundary: #0b6a73;
   --map-unlit: #c2410c;
-  --font-display: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --c-jugend: #d9480f; --c-bildung: #1c64c8; --c-soziales: #8e3fb5; --c-sicherheit: #c81e3a;
   --c-gesundheit: #0f8a7e; --c-spielplatz: #e0a100; --c-sport: #3f8f2a; --c-gruen: #5b7f3a;
   --c-religion: #7a6650; --c-oepnv: #3d5a80; --c-nachtleben: #b8336a; --c-infra: #6b7280;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #0e1622; --panel: #162030; --ink: #e8eef7; --ink-2: #a3b3c9; --line: #27364b;
-  --accent: #8fa3ff; --accent-ink: #0a1020;
-  --map-bg: #131b28; --map-road: #36455c; --map-road-major: #65593c; --map-road-edge: #1d2737; --map-path: #475469;
-  --map-building: #232f42; --map-green: #1b3226; --map-forest: #19382a; --map-water: #1b3a5a; --map-rail: #6d788a;
-  --map-boundary: #8fa3ff; --map-unlit: #fb923c;
-  --c-jugend: #ff8a4c; --c-bildung: #6aa8ff; --c-soziales: #c78bea; --c-sicherheit: #ff6b81;
-  --c-gesundheit: #3fd0c0; --c-spielplatz: #ffd24d; --c-sport: #7fd160; --c-gruen: #a3c57d;
-  --c-religion: #c9b08f; --c-oepnv: #8fb2dd; --c-nachtleben: #f27bb0; --c-infra: #a8b0bc;
+  --paper: #10191c; --panel: #172328; --ink: #eef2ee; --ink-2: #b2c0c4; --line: #2c3d43;
+  --accent: #5fd0d6; --accent-ink: #06222a; --pin-bg: #e8f1f2; --pin-ink: #0e2a31;
+  --map-bg: #121c1f; --map-road: #33474d; --map-road-major: #6a5d3a; --map-road-edge: #1b2a2e; --map-path: #4a5d63;
+  --map-building: #233338; --map-green: #1b3427; --map-forest: #1a3a2c; --map-water: #1b3f54; --map-rail: #71828a;
+  --map-boundary: #5fd0d6; --map-unlit: #fb923c;
   color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --paper: #0e1622; --panel: #162030; --ink: #e8eef7; --ink-2: #a3b3c9; --line: #27364b;
-  --accent: #8fa3ff; --accent-ink: #0a1020;
-  --map-bg: #131b28; --map-road: #36455c; --map-road-major: #65593c; --map-road-edge: #1d2737; --map-path: #475469;
-  --map-building: #232f42; --map-green: #1b3226; --map-forest: #19382a; --map-water: #1b3a5a; --map-rail: #6d788a;
-  --map-boundary: #8fa3ff; --map-unlit: #fb923c;
-  --c-jugend: #ff8a4c; --c-bildung: #6aa8ff; --c-soziales: #c78bea; --c-sicherheit: #ff6b81;
-  --c-gesundheit: #3fd0c0; --c-spielplatz: #ffd24d; --c-sport: #7fd160; --c-gruen: #a3c57d;
-  --c-religion: #c9b08f; --c-oepnv: #8fb2dd; --c-nachtleben: #f27bb0; --c-infra: #a8b0bc;
+  --paper: #10191c; --panel: #172328; --ink: #eef2ee; --ink-2: #b2c0c4; --line: #2c3d43;
+  --accent: #5fd0d6; --accent-ink: #06222a; --pin-bg: #e8f1f2; --pin-ink: #0e2a31;
+  --map-bg: #121c1f; --map-road: #33474d; --map-road-major: #6a5d3a; --map-road-edge: #1b2a2e; --map-path: #4a5d63;
+  --map-building: #233338; --map-green: #1b3427; --map-forest: #1a3a2c; --map-water: #1b3f54; --map-rail: #71828a;
+  --map-boundary: #5fd0d6; --map-unlit: #fb923c;
   color-scheme: dark;
 }
 
@@ -502,10 +585,10 @@ details.more-info p { margin: 8px 0 0; }
         <button class="sheet-toggle" id="sheetToggle" aria-expanded="true" aria-controls="panelBody">Filter</button>
       </div>
       <div class="tabs" role="tablist" aria-label="Ansicht">
-        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-selected="true"><span class="ti" aria-hidden="true">◉</span>Orte</button>
-        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-selected="false"><span class="ti" aria-hidden="true">▣</span>Schulwege</button>
-        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-selected="false"><span class="ti" aria-hidden="true">▤</span>Zahlen</button>
-        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true">◆</span>Themen</button>
+        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-selected="true"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Orte</button>
+        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span>Schulwege</button>
+        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M2 21h20"/></svg></span>Zahlen</button>
+        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>Themen</button>
       </div>
     </div>
     <div class="panel-body" id="viewThemen" hidden>
@@ -617,14 +700,26 @@ details.more-info p { margin: 8px 0 0; }
     </div>
     <div class="panel-body" id="panelBody">
       <div class="orte-top">
-        <p class="hero">Orte im Bezirk finden. Mit den Schaltern wählen Sie, was auf der Karte erscheint.</p>
+        <p class="hero">Orte im Bezirk finden. Wählen Sie, was auf der Karte erscheinen soll.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
-        <div class="orte-sum"><span id="resTitle">Orte</span><button id="toggleAll" type="button">Alle aus</button></div>
-        <div class="orte-reset" id="resetRow" hidden><span id="emptyHint"></span><button id="resetView" type="button">Standardansicht wiederherstellen</button></div>
+        <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickPanel">
+          <span class="pick-main"><b>Was möchten Sie sehen?</b><small id="pickSummary"></small></span>
+          <span class="pick-icons" id="selIcons" aria-hidden="true"></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="pick-panel" id="pickPanel" hidden>
+          <div id="pickGrid"></div>
+          <div class="pick-actions">
+            <button type="button" class="link" id="pickAll">Alle auswählen</button>
+            <button type="button" class="link" id="pickNone">Keine</button>
+            <button type="button" class="btn" id="pickDone">Fertig</button>
+          </div>
+        </div>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Auf der Karte zeigen"></div>
       <div class="seg" id="districts" role="group" aria-label="Stadtteil wählen"></div>
-      <div class="cats" id="cats"></div>
+      <div class="orte-sum"><span id="resTitle">Orte</span></div>
+      <div class="orte-reset" id="resetRow" hidden><span id="emptyHint"></span><button id="resetView" type="button">Standardansicht wiederherstellen</button></div>
+      <ul class="plist" id="cats"></ul>
       <p class="note" id="zoomNote" hidden>Spielplätze, Haltestellen, Sportorte und Grünflächen erscheinen auf der Karte erst beim Heranzoomen.</p>
       <footer class="foot">
         Daten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Stand <span id="asof"></span>.
@@ -1033,24 +1128,39 @@ function popup(p) {
   if (p.wheelchair) rows.push(["Rollstuhl", { yes: "zugänglich", limited: "eingeschränkt", no: "nicht zugänglich" }[p.wheelchair] || p.wheelchair]);
   const dl = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   const web = w ? `<a href="${esc(/^https?:/.test(w) ? w : "https://" + w)}" target="_blank" rel="noopener">Website</a> · ` : "";
-  return `<div class="pop" style="--cc:${css("--c-" + p.category)}"><div class="pop-cat">${esc(LABEL[p.category])}${p.stadtteil ? " · " + esc(p.stadtteil) : ""}</div><div class="pop-name">${esc(titleOf(p))}</div><dl>${dl}</dl><div class="src">${web}<a href="https://www.openstreetmap.org/${p.osm}" target="_blank" rel="noopener">In OpenStreetMap ansehen</a></div></div>`;
+  return `<div class="pop" style="--cc:var(--accent)"><div class="pop-cat">${ico(p.category, 18)} ${esc(LABEL[p.category])}${p.stadtteil ? " · " + esc(p.stadtteil) : ""}</div><div class="pop-name">${esc(titleOf(p))}</div><dl>${dl}</dl><div class="src">${web}<a href="https://www.openstreetmap.org/${p.osm}" target="_blank" rel="noopener">In OpenStreetMap ansehen</a></div></div>`;
 }
 
+const ICONS = {
+  jugend: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  bildung: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+  soziales: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  sicherheit: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v7M8.5 11.5h7"/>',
+  gesundheit: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  spielplatz: '<path d="M4 21V4M20 21V4M4 4h16M9 4v9M15 4v9M7 13h4M13 13h4"/>',
+  sport: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  gruen: '<path d="M12 21v-6"/><path d="M12 3a5 5 0 0 0-4 8 5 5 0 0 0 1 4h6a5 5 0 0 0 1-4 5 5 0 0 0-4-8z"/>',
+  religion: '<path d="M3 21h18M5 21V12l7-5 7 5v9M10 21v-5h4v5M12 7V2M10 4h4"/>',
+  oepnv: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4M9 14h.01M15 14h.01"/>',
+  nachtleben: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M7 3v2M11 3v2"/>',
+  infra: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  unlit: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+};
+const ico = (k, s = 24) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+const pinIcon = (k, small) => L.divIcon({ className: "pin-wrap", html: `<span class="cpin${small ? " sm" : ""}">${ico(k, small ? 14 : 19)}</span>`, iconSize: small ? [24, 24] : [34, 34], iconAnchor: small ? [12, 12] : [17, 17] });
 // Ring um den gewählten Ort: sonst geht der kleine Punkt im Gebäude- und Straßengewirr unter
 let selRing = null;
-function ringAt(m) { ringOff(); selRing = L.circleMarker(m.getLatLng(), { pane: "pois", interactive: false, radius: 15, weight: 3, color: css("--accent"), fill: false, opacity: 0.95 }).addTo(map); }
+function ringAt(m) { ringOff(); selRing = L.circleMarker(m.getLatLng(), { pane: "pois", interactive: false, radius: 24, weight: 3, color: css("--accent"), fill: false, opacity: 0.95 }).addTo(map); }
 function ringOff() { if (selRing) { map.removeLayer(selRing); selRing = null; } }
 const markers = DATA.pois.features.map(f => {
   const p = f.properties, [lon, lat] = f.geometry.coordinates;
-  const m = L.circleMarker([lat, lon], { renderer: poiR, radius: 6, weight: 1.5 });
+  const m = L.marker([lat, lon], { icon: pinIcon(p.category, false), pane: "pois" }); m._small = false;
   m.feature = f; m.bindPopup(() => popup(p), { maxWidth: 300 });
   m.on("popupopen", () => ringAt(m)); m.on("popupclose", () => ringOff());
   p._search = [p.name, typeOf(p), p.operator, p["addr:street"], LABEL[p.category]].filter(Boolean).join(" ").toLowerCase();
   return m;
 });
-function styleMarkers() {
-  markers.forEach(m => { const c = css("--c-" + m.feature.properties.category); m.setStyle({ color: css("--panel"), fillColor: c, fillOpacity: 0.95 }); });
-}
+function styleMarkers() {}   // Farben der Symbole kommen aus CSS (--pin-bg, --pin-ink)
 const poiGroup = L.layerGroup().addTo(map);
 
 function visible() {
@@ -1081,9 +1191,8 @@ const FAMILIES = [
   ["Freizeit & Natur", ["spielplatz", "sport", "gruen"]],
   ["Alltag & Verkehr", ["oepnv", "nachtleben", "infra"]],
 ];
-state.open = new Set(); state.full = new Set(); state.fam = new Set();   // alle vier Gruppen zu: Chips oben schalten Ebenen, die Liste öffnet man bei Bedarf
-const PLACES_SHOWN = 8;
-// Orte der Auswahl (Stadtteil, Suche) je Kategorie, unabhängig davon, ob die Ebene auf der Karte an ist
+const LIST_STEP = 30; let listKey = "", listShown = LIST_STEP, pickOpen = false;
+// Orte der Auswahl (Stadtteil, Suche), unabhängig davon, ob die Art auf der Karte an ist
 function inScope(m) {
   const p = m.feature.properties;
   if (state.district !== "alle" && p.stadtteil !== state.district) return false;
@@ -1093,76 +1202,65 @@ function inScope(m) {
 function placeRow(m) {
   const p = m.feature.properties;
   const sub = [p.name ? typeOf(p) : null, addr(p).split(",")[0], state.district === "alle" ? p.stadtteil : null].filter(Boolean).join(" · ");
-  return `<li><button type="button" data-i="${markers.indexOf(m)}"><span class="t">${esc(titleOf(p))}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button></li>`;
+  return `<li><button type="button" data-i="${markers.indexOf(m)}"><span class="rico">${ico(p.category, 22)}</span><span class="t">${esc(titleOf(p))}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button></li>`;
+}
+function setPick(open) {
+  pickOpen = open; $("pickPanel").hidden = !open; $("pickBtn").setAttribute("aria-expanded", open);
 }
 function renderCats() {
   const q = state.q.trim() !== "";
   const scoped = markers.filter(inScope);
-  const by = {}; scoped.forEach(m => (by[m.feature.properties.category] ||= []).push(m));
-  const catRow = ([k, n, s]) => {
-    const list = (by[k] || []).slice().sort((a, b) => titleOf(a.feature.properties).localeCompare(titleOf(b.feature.properties), "de"));
-    const open = q ? list.length > 0 : state.open.has(k), full = state.full.has(k);
-    const shown = full ? list : list.slice(0, PLACES_SHOWN);
-    return `<div class="cat2${open ? " open" : ""}" style="--cc:var(--c-${k})">
-      <div class="cat2-head">
-        <label class="cat" title="${esc(s || n)}"><input type="checkbox" id="cat-${k}" data-k="${k}" ${state.on.has(k) ? "checked" : ""}><span class="sw"></span><span class="nm">${n}${s ? `<small>${s}</small>` : ""}</span></label>
-        <button type="button" class="cat-open" id="open-${k}" data-open="${k}" aria-expanded="${open}" aria-controls="places-${k}"${list.length ? "" : " disabled"}><span class="ct">${list.length}</span><span class="chev" aria-hidden="true">▾</span><span class="sr-only"> Orte anzeigen: ${n}</span></button>
-      </div>
-      <ul class="places" id="places-${k}"${open ? "" : " hidden"}>${shown.map(placeRow).join("")}${list.length > PLACES_SHOWN ? `<li><button type="button" class="more-btn" data-full="${k}">${full ? "Weniger zeigen" : `Alle ${list.length} zeigen`}</button></li>` : ""}</ul>
-    </div>`;
-  };
-  const html = FAMILIES.map(([title, keys]) => {
-    const rows = keys.map(k => CATS.find(c => c[0] === k)).filter(Boolean);
-    const total = rows.reduce((n, [k]) => n + (by[k] || []).length, 0);
-    if (q && !total) return "";
-    const open = q || state.fam.has(title), onCount = rows.filter(([k]) => state.on.has(k)).length;
-    return `<section class="fam${open ? " open" : ""}"><h3 class="fam-h"><button type="button" data-fam="${esc(title)}" aria-expanded="${!!open}"><span class="fam-t">${title}<small>${onCount} von ${rows.length} auf der Karte</small></span><span class="ct">${total}</span><span class="chev" aria-hidden="true">▾</span></button></h3>${open ? rows.map(catRow).join("") : ""}</section>`;
-  }).join("");
-  const extra = `<section class="fam"><h3 class="fam-h"><span>Zusätzlich auf der Karte</span></h3>
-    <label class="cat line" style="--cc:var(--map-unlit)"><input type="checkbox" id="cat-unlit" data-k="unlit" ${state.unlit ? "checked" : ""}><span class="sw"></span><span class="nm">Unbeleuchtete Wege<small>Fuß- und Radwege ohne Beleuchtung</small></span><span class="ct">${DATA.unlit.features.length}</span></label></section>`;
-  const SHORT = { jugend: "Jugend", bildung: "Schulen & Kitas", soziales: "Beratung", sicherheit: "Notfall", gesundheit: "Gesundheit", spielplatz: "Spielplätze", sport: "Sport", gruen: "Parks", religion: "Gemeinden", oepnv: "Haltestellen", nachtleben: "Gastro & Kioske", infra: "Infrastruktur" };
-  const keepScroll = $("chips").scrollLeft;
-  $("chips").innerHTML = CATS.map(([k]) => `<button type="button" class="chip-c" data-chip="${k}" style="--cc:var(--c-${k})" aria-pressed="${state.on.has(k)}">${SHORT[k] || LABEL[k]}</button>`).join("");
-  $("chips").scrollLeft = keepScroll;
-  const active = document.activeElement && document.activeElement.id;
-  $("cats").innerHTML = (q && !scoped.length
-    ? `<div class="empty"><b>Keine Treffer.</b> Prüfen Sie die Schreibweise oder suchen Sie nach einem Teil des Namens.<div class="row"><button class="btn small" type="button" id="resetSearch">Suche und Filter zurücksetzen</button></div></div>`
-    : html) + extra;
-  if (active && $("cats").contains(document.getElementById(active) || document.body)) document.getElementById(active)?.focus({ preventScroll: true });
-  const dflt = state.on.size === DEFAULT_ON.size && [...state.on].every(k => DEFAULT_ON.has(k)) && !state.unlit && state.district === "alle" && !q;
+  const inDistrict = markers.filter(m => state.district === "alle" || m.feature.properties.stadtteil === state.district);
+  const cnt = {}; inDistrict.forEach(m => cnt[m.feature.properties.category] = (cnt[m.feature.properties.category] || 0) + 1);
+  const tile = (k, name, n, on) => `<button type="button" class="tile" data-k="${k}" aria-pressed="${on}">${ico(k, 30)}<span class="tl">${name}</span><span class="tc">${n}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+  const active = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k;
+  $("pickGrid").innerHTML = FAMILIES.map(([title, keys]) => `<div class="pick-fam"><h4>${title}</h4><div class="pick-tiles">${keys.map(k => tile(k, LABEL[k], cnt[k] || 0, state.on.has(k))).join("")}</div></div>`).join("")
+    + `<div class="pick-fam"><h4>Zusätzlich</h4><div class="pick-tiles">${tile("unlit", "Unbeleuchtete Wege", DATA.unlit.features.length, state.unlit)}</div></div>`;
+  if (active) $("pickGrid").querySelector(`[data-k="${active}"]`)?.focus({ preventScroll: true });
+  const n = state.on.size;
+  $("pickSummary").textContent = n === 0 ? "Nichts ausgewählt" : n === CATS.length ? "Alle Arten ausgewählt" : `${n} von ${CATS.length} Arten ausgewählt`;
+  $("selIcons").innerHTML = [...state.on].map(k => `<span class="si">${ico(k, 18)}</span>`).join("") + (state.unlit ? `<span class="si">${ico("unlit", 18)}</span>` : "");
+
+  const key = [state.q, state.district, [...state.on].sort().join()].join("|");
+  if (key !== listKey) { listKey = key; listShown = LIST_STEP; }
+  const list = scoped.filter(m => state.on.has(m.feature.properties.category)).sort((a, b) => titleOf(a.feature.properties).localeCompare(titleOf(b.feature.properties), "de"));
+  const other = scoped.length - list.length;
+  let html = list.slice(0, listShown).map(placeRow).join("");
+  if (list.length > listShown) html += `<li class="more"><button type="button" class="more-btn" data-more="1">Weitere ${Math.min(LIST_STEP, list.length - listShown)} von ${list.length - listShown} anzeigen</button></li>`;
+  if (!list.length) {
+    html = !n ? `<li class="empty"><b>Keine Art ausgewählt.</b> Wählen Sie, was auf der Karte erscheinen soll.<div class="row"><button class="btn" type="button" data-openpick="1">Auswahl öffnen</button></div></li>`
+      : q && other ? `<li class="empty"><b>In den gewählten Arten nichts gefunden.</b> In den anderen Arten gibt es ${other} Treffer.<div class="row"><button class="btn" type="button" data-all="1">Alle Arten durchsuchen</button></div></li>`
+      : `<li class="empty"><b>Keine Treffer.</b> Prüfen Sie die Schreibweise oder suchen Sie nach einem Teil des Namens.<div class="row"><button class="btn" type="button" id="resetSearch">Suche und Filter zurücksetzen</button></div></li>`;
+  }
+  $("cats").innerHTML = html;
+  const dflt = n === DEFAULT_ON.size && [...state.on].every(k => DEFAULT_ON.has(k)) && !state.unlit && state.district === "alle" && !q;
   $("resetRow").hidden = dflt;
-  $("emptyHint").textContent = state.on.size ? "" : "Keine Kategorie ist eingeschaltet.";
-  $("toggleAll").textContent = state.on.size ? "Alle auf der Karte aus" : "Alle auf der Karte an";
-  $("resTitle").textContent = q || state.district !== "alle" ? `${scoped.length} Orte gefunden` : `${scoped.length} Orte im Bezirk`;
+  $("emptyHint").textContent = "";
+  $("resTitle").textContent = q || state.district !== "alle" ? `${list.length} Orte gefunden` : `${list.length} Orte im Bezirk`;
 }
+$("pickBtn").addEventListener("click", () => setPick(!pickOpen));
+$("pickDone").addEventListener("click", () => { setPick(false); $("pickBtn").focus(); });
+$("pickAll").addEventListener("click", () => { state.on = new Set(CATS.map(c => c[0])); save(); render(); });
+$("pickNone").addEventListener("click", () => { state.on = new Set(); save(); render(); });
+$("pickGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"); if (!b) return;
+  const k = b.dataset.k;
+  if (k === "unlit") { state.unlit = !state.unlit; drawUnlit(); }
+  else state.on.has(k) ? state.on.delete(k) : state.on.add(k);
+  save(); render();
+});
 $("cats").addEventListener("click", e => {
-  const o = e.target.closest("[data-open]"), f = e.target.closest("[data-full]"), g = e.target.closest("[data-fam]");
-  if (g) { const k = g.dataset.fam; state.fam.has(k) ? state.fam.delete(k) : state.fam.add(k); renderCats(); }
-  else if (o) { const k = o.dataset.open; state.open.has(k) ? state.open.delete(k) : state.open.add(k); renderCats(); }
-  else if (f) { const k = f.dataset.full; state.full.has(k) ? state.full.delete(k) : state.full.add(k); renderCats(); }
-  else if (e.target.id === "resetSearch") { state.q = ""; $("q").value = ""; state.district = "alle"; state.on = new Set(DEFAULT_ON); save(); render(); }
-  else { const b = e.target.closest("button[data-i]"); if (!b) return;
-    const m = markers[+b.dataset.i]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 17)); m.openPopup();
-    if (matchMedia("(max-width: 760px)").matches) setSheet(false); }
-});
-$("chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-chip]"); if (!b) return;
-  const k = b.dataset.chip; state.on.has(k) ? state.on.delete(k) : state.on.add(k);
-  save(); render();
-  $("chips").querySelector(`[data-chip="${k}"]`)?.focus({ preventScroll: true });
-});
-$("cats").addEventListener("change", e => {
-  const k = e.target.dataset.k; if (!k) return;
-  if (k === "unlit") { state.unlit = e.target.checked; drawUnlit(); }
-  else e.target.checked ? state.on.add(k) : state.on.delete(k);
-  save(); render();
+  if (e.target.closest("[data-more]")) { listShown += LIST_STEP; renderCats(); return; }
+  if (e.target.closest("[data-openpick]")) { setPick(true); return; }
+  if (e.target.closest("[data-all]")) { state.on = new Set(CATS.map(c => c[0])); save(); render(); return; }
+  if (e.target.id === "resetSearch") { state.q = ""; $("q").value = ""; state.district = "alle"; state.on = new Set(DEFAULT_ON); save(); render(); return; }
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const m = markers[+b.dataset.i]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 17)); m.openPopup();
+  if (matchMedia("(max-width: 760px)").matches) setSheet(false);
 });
 $("resetView").addEventListener("click", () => {
   state.on = new Set(DEFAULT_ON); state.unlit = false; state.district = "alle"; state.q = ""; $("q").value = "";
   save(); drawUnlit(); drawBounds(); render(); map.fitBounds(bounds, { padding: [10, 10] });
-});
-$("toggleAll").addEventListener("click", () => {
-  state.on = state.on.size ? new Set() : new Set(CATS.map(c => c[0])); save(); render();
 });
 let qT; $("q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; render(); fitToMatches(); }, 120); });
 
@@ -1181,7 +1279,7 @@ function drawPois() {
   const far = map.getZoom() < 14.5, hidden = far ? lastVis.filter(m => LOW_PRIO.has(m.feature.properties.category)) : [];
   const openM = lastVis.find(m => m.isPopupOpen && m.isPopupOpen());   // Popup überlebt das Neuzeichnen (z. B. nach Klick in der Liste)
   poiGroup.clearLayers();
-  for (const m of lastVis) { if (far && LOW_PRIO.has(m.feature.properties.category)) continue; m.setRadius(far ? 5 : 6); poiGroup.addLayer(m); }
+  for (const m of lastVis) { if (far && LOW_PRIO.has(m.feature.properties.category)) continue; if (m._small !== far) { m.setIcon(pinIcon(m.feature.properties.category, far)); m._small = far; } poiGroup.addLayer(m); }
   $("zoomNote").hidden = !hidden.length;
   if (openM && poiGroup.hasLayer(openM)) openM.openPopup();
 }
