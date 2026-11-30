@@ -448,6 +448,8 @@ body.wiz-pin .wiz { max-height: 44vh; }
 @media (max-width: 760px), (pointer: coarse) { .chip-c { min-height: 40px; } }
 .orte-reset { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: center; font-size: 14px; color: var(--ink-2); }
 .orte-reset button { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 0; padding: 6px 0; min-height: 44px; cursor: pointer; text-decoration: underline; }
+.mine-h { display: grid; gap: 2px; margin-top: 10px; padding-top: 12px; border-top: 2px dashed var(--line); list-style: none; font-family: var(--font-display); }
+.mine-h span { font-family: var(--font-body); font-size: 13.5px; color: var(--ink-2); }
 .hero { margin: 0; font-size: 15px; color: var(--ink-2); }
 details.more-info { font-size: 14px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
 details.more-info summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 28px; }
@@ -1034,10 +1036,15 @@ function popup(p) {
   return `<div class="pop" style="--cc:${css("--c-" + p.category)}"><div class="pop-cat">${esc(LABEL[p.category])}${p.stadtteil ? " · " + esc(p.stadtteil) : ""}</div><div class="pop-name">${esc(titleOf(p))}</div><dl>${dl}</dl><div class="src">${web}<a href="https://www.openstreetmap.org/${p.osm}" target="_blank" rel="noopener">In OpenStreetMap ansehen</a></div></div>`;
 }
 
+// Ring um den gewählten Ort: sonst geht der kleine Punkt im Gebäude- und Straßengewirr unter
+let selRing = null;
+function ringAt(m) { ringOff(); selRing = L.circleMarker(m.getLatLng(), { pane: "pois", interactive: false, radius: 15, weight: 3, color: css("--accent"), fill: false, opacity: 0.95 }).addTo(map); }
+function ringOff() { if (selRing) { map.removeLayer(selRing); selRing = null; } }
 const markers = DATA.pois.features.map(f => {
   const p = f.properties, [lon, lat] = f.geometry.coordinates;
   const m = L.circleMarker([lat, lon], { renderer: poiR, radius: 6, weight: 1.5 });
   m.feature = f; m.bindPopup(() => popup(p), { maxWidth: 300 });
+  m.on("popupopen", () => ringAt(m)); m.on("popupclose", () => ringOff());
   p._search = [p.name, typeOf(p), p.operator, p["addr:street"], LABEL[p.category]].filter(Boolean).join(" ").toLowerCase();
   return m;
 });
@@ -1157,9 +1164,16 @@ $("resetView").addEventListener("click", () => {
 $("toggleAll").addEventListener("click", () => {
   state.on = state.on.size ? new Set() : new Set(CATS.map(c => c[0])); save(); render();
 });
-let qT; $("q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
+let qT; $("q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; render(); fitToMatches(); }, 120); });
 
 
+// Suche: Karte auf die Treffer ausrichten (ein Treffer = nah heranzoomen, viele = deren Ausschnitt)
+function fitToMatches() {
+  if (!state.q.trim() || !lastVis.length) return;
+  const b = L.latLngBounds(lastVis.map(m => m.getLatLng()));
+  if (lastVis.length === 1) map.setView(b.getCenter(), Math.max(map.getZoom(), 17), { animate: false });
+  else map.fitBounds(b, { padding: [40, 40], maxZoom: 17, animate: false });
+}
 // Wenig Zoom: Spielplätze, Haltestellen, Sport und Grün erst beim Heranzoomen zeigen und Punkte verkleinern, sonst deckt ein Punkthaufen die Karte zu
 const LOW_PRIO = new Set(["spielplatz", "oepnv", "sport", "gruen"]);
 let lastVis = [];
@@ -1276,13 +1290,16 @@ function renderIssues() {
   renderIssueFilters();
   const order = { neu: -1, offen: 0, in_bearbeitung: 1, umgesetzt: 2 };
   const list = filteredIssues().sort((a, b) => order[a.status] - order[b.status] || (a.type > b.type ? 1 : -1));
-  $("issueList").innerHTML = list.map(it => `<li class="issue" style="--sc:var(${STATUS[it.status][1]})">
+  const card = it => `<li class="issue" style="--sc:var(${STATUS[it.status][1]})">
       ${pill(it)}<h3>${esc(it.title)}</h3>
       <div class="meta">${[it.stadtteil || "ganzer Stadtbezirk", it.owner, it.since].filter(Boolean).map(esc).join(" · ")}</div>
       <p>${esc(it.summary)}</p>
       ${it.next ? `<p class="next"><b>Nächster Schritt:</b> ${esc(it.next)}</p>` : ""}
-      <div class="acts">${it.coords ? `<button class="btn small ghost" type="button" data-show="${esc(it.id)}">Auf Karte</button>` : ""}${it.layer === "unlit" ? `<button class="btn small ghost" type="button" data-layer="unlit">Ebene zeigen</button>` : ""}<span class="meta">Quelle: ${srcLinks(it)}</span></div>
-    </li>`).join("") || `<li class="note">Keine Einträge für diese Auswahl.</li>`;
+      <div class="acts">${it.coords ? `<button class="btn small ghost" type="button" data-show="${esc(it.id)}">Auf Karte</button>` : ""}${it.layer === "unlit" ? `<button class="btn small ghost" type="button" data-layer="unlit">Ebene zeigen</button>` : ""}</div>
+    </li>`;
+  const official = list.filter(it => !it.local), mine = list.filter(it => it.local);
+  $("issueList").innerHTML = (official.map(card).join("") || (mine.length ? "" : `<li class="note">Keine Einträge für diese Auswahl.</li>`))
+    + (mine.length ? `<li class="mine-h"><b>Meine Test-Meldungen</b><span>nur auf diesem Gerät gespeichert, nicht öffentlich</span></li>${mine.map(card).join("")}` : "");
   drawIssues();
 }
 $("localNote").addEventListener("click", e => {
