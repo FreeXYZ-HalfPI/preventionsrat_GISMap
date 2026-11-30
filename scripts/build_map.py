@@ -99,6 +99,8 @@ def build(slug, cfg, all_cfg):
     html = html.replace("/*__LEAFLET_CSS__*/", (SRC / "leaflet-1.9.4.css").read_text(encoding="utf-8"))
     html = html.replace("/*__FONTS_CSS__*/", (SRC / "fonts.css").read_text(encoding="utf-8").replace("__ROOT__", root))
     html = html.replace("/*__LEAFLET_JS__*/", (SRC / "leaflet-1.9.4.min.js").read_text(encoding="utf-8"))
+    html = html.replace("/*__MAPLIBRE_CSS__*/", (SRC / "maplibre-gl-4.7.1.css").read_text(encoding="utf-8"))
+    html = html.replace("/*__MAPLIBRE_JS__*/", (SRC / "maplibre-gl-4.7.1.min.js").read_text(encoding="utf-8") + "\n" + (SRC / "leaflet-maplibre-gl-0.0.22.js").read_text(encoding="utf-8"))
     html = html.replace("__ROOT__", root)
     html = html.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
     if slug == "buchholz-kleefeld":

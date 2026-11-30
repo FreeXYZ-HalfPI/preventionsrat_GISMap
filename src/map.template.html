@@ -2,6 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>/*__FONTS_CSS__*/</style>
 <style>/*__LEAFLET_CSS__*/</style>
+<style>/*__MAPLIBRE_CSS__*/</style>
 <style>
 /* Layout: full-height map, docked side panel (desktop) / pull-up sheet (phone). Palette: cool indigo on blue-grey paper, category hues tuned for both themes. */
 :root {
@@ -438,6 +439,13 @@ body.wiz-pin .wiz { max-height: 44vh; }
 .tool-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 19px; line-height: 1; cursor: pointer; }
 .tool-btn:hover, .tool-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 760px) { .draft-pill { display: none; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px; margin: 0 -2px; }
+@media (max-width: 760px) { .chips { min-height: 48px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } }
+.chip-c { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.chip-c::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--cc); box-sizing: border-box; }
+.chip-c[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--cc); font-weight: 700; }
+.chip-c[aria-pressed="true"]::before { background: var(--cc); }
+@media (max-width: 760px), (pointer: coarse) { .chip-c { min-height: 40px; } }
 .hero { margin: 0; font-size: 15px; color: var(--ink-2); }
 details.more-info { font-size: 14px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
 details.more-info summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 28px; }
@@ -605,10 +613,11 @@ details.more-info p { margin: 8px 0 0; }
     </div>
     <div class="panel-body" id="panelBody">
       <div class="orte-top">
-        <p class="hero">Finden Sie Schulen, Jugendtreffs, Beratung, Notfall- und Freizeitorte im Bezirk.</p>
+        <p class="hero">Orte im Bezirk finden. Mit den Schaltern wählen Sie, was auf der Karte erscheint.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
         <div class="orte-sum"><span id="resTitle">Orte</span><button id="toggleAll" type="button">Alle aus</button></div>
       </div>
+      <div class="chips" id="chips" role="group" aria-label="Auf der Karte zeigen"></div>
       <div class="seg" id="districts" role="group" aria-label="Stadtteil wählen"></div>
       <div class="cats" id="cats"></div>
       <p class="note" id="zoomNote" hidden>Spielplätze, Haltestellen, Sportorte und Grünflächen erscheinen auf der Karte erst beim Heranzoomen.</p>
@@ -826,6 +835,7 @@ details.more-info p { margin: 8px 0 0; }
 </div>
 
 <script>/*__LEAFLET_JS__*/</script>
+<script>/*__MAPLIBRE_JS__*/</script>
 <script>
 const DATA = /*__DATA__*/null;
 // basemap is shipped delta-encoded; expand to GeoJSON once
@@ -895,8 +905,45 @@ const ROAD = {
   unclassified: [2, 4, 14], residential: [2, 4, 14], living_street: [2, 3.5, 14], pedestrian: [2, 3.5, 14], service: [1, 2.2, 15],
 };
 const PATHS = new Set(["footway", "path", "cycleway", "track", "steps"]);
+// Hintergrundkarte: MapLibre GL zeichnet die lokalen OSM-Daten als Vektoren (kein Kachelserver, keine Fremdanfragen).
+// Zoomwerte im Stil = Leaflet-Zoom minus 1 (die Anbindung rechnet so).
+const MAJOR = ["motorway", "trunk", "primary", "secondary"];
+// Linienbreite je Straßenklasse wächst mit dem Zoom (wie vorher auf dem Canvas: Faktor 1,45 pro Stufe, mindestens 0,5)
+const zw = w => ["interpolate", ["exponential", 1.45], ["zoom"], 12, w * 0.5, 18, w * Math.pow(1.45, 4)];
+function baseSpecs() {
+  const specs = [
+    { id: "green", type: "fill", source: "green", paint: c => ({ "fill-color": ["match", ["get", "k"], ["forest", "wood"], c.forest, c.green] }) },
+    { id: "water-a", type: "fill", source: "water", filter: ["==", ["geometry-type"], "Polygon"], paint: c => ({ "fill-color": c.water }) },
+    { id: "water-l", type: "line", source: "water", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round" }, paint: c => ({ "line-color": c.water, "line-width": 3 }) },
+    { id: "buildings", type: "fill", source: "buildings", minzoom: 14, paint: c => ({ "fill-color": c.building }) },
+    { id: "paths", type: "line", source: "roads", minzoom: 14, filter: ["in", ["get", "k"], ["literal", [...PATHS]]], paint: c => ({ "line-color": c.path, "line-width": 1, "line-dasharray": [3, 3] }) },
+  ];
+  const classes = Object.entries(ROAD);
+  for (const [k, v] of classes) specs.push({ id: "road-edge-" + k, type: "line", source: "roads", minzoom: v[2] - 1, filter: ["==", ["get", "k"], k], layout: { "line-cap": "round", "line-join": "round" }, paint: c => ({ "line-color": c.edge, "line-width": zw(v[1]) }) });
+  for (const [k, v] of classes) specs.push({ id: "road-" + k, type: "line", source: "roads", minzoom: v[2] - 1, filter: ["==", ["get", "k"], k], layout: { "line-cap": "round", "line-join": "round" }, paint: c => ({ "line-color": MAJOR.includes(k) ? c.major : c.road, "line-width": zw(v[0]) }) });
+  specs.push(
+    { id: "rail", type: "line", source: "rail", filter: ["==", ["get", "k"], "rail"], paint: c => ({ "line-color": c.rail, "line-width": 2 }) },
+    { id: "rail-light", type: "line", source: "rail", filter: ["!=", ["get", "k"], "rail"], paint: c => ({ "line-color": c.rail, "line-width": 1.2, "line-dasharray": [4, 3] }) });
+  return specs;
+}
+const baseColors = () => ({ forest: css("--map-forest"), green: css("--map-green"), water: css("--map-water"), building: css("--map-building"), path: css("--map-path"), edge: css("--map-road-edge"), major: css("--map-road-major"), road: css("--map-road"), rail: css("--map-rail") });
+const BASE_SPECS = baseSpecs();
+let baseGL = null, glOK = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+function drawBaseGL() {
+  const c = baseColors();
+  if (!baseGL) {
+    const style = { version: 8, sources: Object.fromEntries(["green", "water", "buildings", "roads", "rail"].map(n => [n, { type: "geojson", data: DATA.basemap[n], tolerance: 0.6 }])),
+      layers: BASE_SPECS.map(({ id, type, source, filter, minzoom, layout, paint }) => ({ id, type, source, ...(filter ? { filter } : {}), ...(minzoom ? { minzoom } : {}), ...(layout ? { layout } : {}), paint: paint(c) })) };
+    try { baseGL = L.maplibreGL({ style, pane: "base", interactive: false, attributionControl: false, fadeDuration: 0 }).addTo(map); }
+    catch (e) { if (baseGL) { try { map.removeLayer(baseGL); } catch (e2) {} } baseGL = null; glOK = false; drawBaseCanvas(); }
+    return;
+  }
+  const g = baseGL.getMaplibreMap(); if (!g) return;
+  const apply = () => BASE_SPECS.forEach(s => g.getLayer(s.id) && Object.entries(s.paint(c)).forEach(([k, v]) => g.setPaintProperty(s.id, k, v)));
+  g.isStyleLoaded() ? apply() : g.once("load", apply);
+}
 let baseLayers = [];
-function drawBase() {
+function drawBaseCanvas() {
   baseLayers.forEach(l => map.removeLayer(l)); baseLayers = [];
   const z = map.getZoom(), B = DATA.basemap;
   const add = l => { l.addTo(map); baseLayers.push(l); };
@@ -911,8 +958,9 @@ function drawBase() {
   add(L.geoJSON(roads, { renderer: baseR, interactive: false, style: f => ({ color: major(f) ? css("--map-road-major") : css("--map-road"), weight: ROAD[f.properties.k][0] * scale, lineCap: "round" }) }));
   add(L.geoJSON(B.rail, { renderer: baseR, interactive: false, style: f => ({ color: css("--map-rail"), weight: f.properties.k === "rail" ? 2 : 1.2, dashArray: f.properties.k === "rail" ? null : "4 3" }) }));
 }
+function drawBase() { glOK ? drawBaseGL() : drawBaseCanvas(); }
 let lastZ = null;
-map.on("zoomend", () => { const z = Math.floor(map.getZoom()); if (z !== lastZ) { lastZ = z; drawBase(); drawUnlit(); } });
+map.on("zoomend", () => { const z = Math.floor(map.getZoom()); if (z !== lastZ) { lastZ = z; if (!glOK) drawBaseCanvas(); drawUnlit(); } });
 
 // boundaries: dim everything outside the Bezirk
 const world = [[90, -180], [90, 180], [-90, 180], [-90, -180]];
@@ -1023,7 +1071,7 @@ const FAMILIES = [
   ["Freizeit & Natur", ["spielplatz", "sport", "gruen"]],
   ["Alltag & Verkehr", ["oepnv", "nachtleben", "infra"]],
 ];
-state.open = new Set(); state.full = new Set(); state.fam = new Set(matchMedia("(max-width: 760px)").matches ? [] : [FAMILIES[0][0]]);   // Handy: erst alle vier Gruppen im Überblick
+state.open = new Set(); state.full = new Set(); state.fam = new Set();   // alle vier Gruppen zu: Chips oben schalten Ebenen, die Liste öffnet man bei Bedarf
 const PLACES_SHOWN = 8;
 // Orte der Auswahl (Stadtteil, Suche) je Kategorie, unabhängig davon, ob die Ebene auf der Karte an ist
 function inScope(m) {
@@ -1062,6 +1110,10 @@ function renderCats() {
   }).join("");
   const extra = `<section class="fam"><h3 class="fam-h"><span>Zusätzlich auf der Karte</span></h3>
     <label class="cat line" style="--cc:var(--map-unlit)"><input type="checkbox" id="cat-unlit" data-k="unlit" ${state.unlit ? "checked" : ""}><span class="sw"></span><span class="nm">Unbeleuchtete Wege<small>Fuß- und Radwege ohne Beleuchtung</small></span><span class="ct">${DATA.unlit.features.length}</span></label></section>`;
+  const SHORT = { jugend: "Jugend", bildung: "Schulen & Kitas", soziales: "Beratung", sicherheit: "Notfall", gesundheit: "Gesundheit", spielplatz: "Spielplätze", sport: "Sport", gruen: "Parks", religion: "Gemeinden", oepnv: "Haltestellen", nachtleben: "Gastro & Kioske", infra: "Infrastruktur" };
+  const keepScroll = $("chips").scrollLeft;
+  $("chips").innerHTML = CATS.map(([k]) => `<button type="button" class="chip-c" data-chip="${k}" style="--cc:var(--c-${k})" aria-pressed="${state.on.has(k)}">${SHORT[k] || LABEL[k]}</button>`).join("");
+  $("chips").scrollLeft = keepScroll;
   const active = document.activeElement && document.activeElement.id;
   $("cats").innerHTML = (q && !scoped.length
     ? `<div class="empty"><b>Keine Treffer.</b> Prüfen Sie die Schreibweise oder suchen Sie nach einem Teil des Namens.<div class="row"><button class="btn small" type="button" id="resetSearch">Suche und Filter zurücksetzen</button></div></div>`
@@ -1079,6 +1131,12 @@ $("cats").addEventListener("click", e => {
   else { const b = e.target.closest("button[data-i]"); if (!b) return;
     const m = markers[+b.dataset.i]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 17)); m.openPopup();
     if (matchMedia("(max-width: 760px)").matches) setSheet(false); }
+});
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-chip]"); if (!b) return;
+  const k = b.dataset.chip; state.on.has(k) ? state.on.delete(k) : state.on.add(k);
+  save(); render();
+  $("chips").querySelector(`[data-chip="${k}"]`)?.focus({ preventScroll: true });
 });
 $("cats").addEventListener("change", e => {
   const k = e.target.dataset.k; if (!k) return;
