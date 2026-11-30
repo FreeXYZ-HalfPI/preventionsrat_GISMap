@@ -446,6 +446,8 @@ body.wiz-pin .wiz { max-height: 44vh; }
 .chip-c[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--cc); font-weight: 700; }
 .chip-c[aria-pressed="true"]::before { background: var(--cc); }
 @media (max-width: 760px), (pointer: coarse) { .chip-c { min-height: 40px; } }
+.orte-reset { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.orte-reset button { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 0; padding: 6px 0; min-height: 44px; cursor: pointer; text-decoration: underline; }
 .hero { margin: 0; font-size: 15px; color: var(--ink-2); }
 details.more-info { font-size: 14px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
 details.more-info summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 28px; }
@@ -616,6 +618,7 @@ details.more-info p { margin: 8px 0 0; }
         <p class="hero">Orte im Bezirk finden. Mit den Schaltern wählen Sie, was auf der Karte erscheint.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
         <div class="orte-sum"><span id="resTitle">Orte</span><button id="toggleAll" type="button">Alle aus</button></div>
+        <div class="orte-reset" id="resetRow" hidden><span id="emptyHint"></span><button id="resetView" type="button">Standardansicht wiederherstellen</button></div>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Auf der Karte zeigen"></div>
       <div class="seg" id="districts" role="group" aria-label="Stadtteil wählen"></div>
@@ -882,7 +885,7 @@ const LABEL = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const state = { district: "alle", q: "", on: new Set(DEFAULT_ON), unlit: false, sel: null };
-try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; state.unlit = !!s.unlit; } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; } } catch (e) {}
 const save = () => { try { localStorage.setItem("pa-" + DD.slug, JSON.stringify({ on: [...state.on], district: state.district, unlit: state.unlit })); } catch (e) {} };
 
 // ---------- map + self-drawn basemap ----------
@@ -985,7 +988,7 @@ let unlitLayer;
 function drawUnlit() {
   if (unlitLayer) map.removeLayer(unlitLayer);
   if (!state.unlit) return;
-  unlitLayer = L.geoJSON(DATA.unlit, { pane: "unlit", style: { color: css("--map-unlit"), weight: map.getZoom() >= 16 ? 4 : 2, opacity: 0.85 } })
+  unlitLayer = L.geoJSON(DATA.unlit, { pane: "unlit", style: { color: css("--map-unlit"), weight: map.getZoom() >= 16 ? 2.5 : 1.3, opacity: 0.7 } })
     .bindPopup(l => `<div class="pop" style="--cc:${css("--map-unlit")}"><div class="pop-cat">Unbeleuchteter Weg</div><div class="pop-name">${esc(l.feature.properties.name || wayName(l.feature.properties.highway))}</div><div class="src">In OpenStreetMap als „nicht beleuchtet“ erfasst · <a href="https://www.openstreetmap.org/${l.feature.properties.osm}" target="_blank" rel="noopener">Quelle</a></div></div>`)
     .addTo(map);
 }
@@ -1119,6 +1122,9 @@ function renderCats() {
     ? `<div class="empty"><b>Keine Treffer.</b> Prüfen Sie die Schreibweise oder suchen Sie nach einem Teil des Namens.<div class="row"><button class="btn small" type="button" id="resetSearch">Suche und Filter zurücksetzen</button></div></div>`
     : html) + extra;
   if (active && $("cats").contains(document.getElementById(active) || document.body)) document.getElementById(active)?.focus({ preventScroll: true });
+  const dflt = state.on.size === DEFAULT_ON.size && [...state.on].every(k => DEFAULT_ON.has(k)) && !state.unlit && state.district === "alle" && !q;
+  $("resetRow").hidden = dflt;
+  $("emptyHint").textContent = state.on.size ? "" : "Keine Kategorie ist eingeschaltet.";
   $("toggleAll").textContent = state.on.size ? "Alle auf der Karte aus" : "Alle auf der Karte an";
   $("resTitle").textContent = q || state.district !== "alle" ? `${scoped.length} Orte gefunden` : `${scoped.length} Orte im Bezirk`;
 }
@@ -1144,6 +1150,10 @@ $("cats").addEventListener("change", e => {
   else e.target.checked ? state.on.add(k) : state.on.delete(k);
   save(); render();
 });
+$("resetView").addEventListener("click", () => {
+  state.on = new Set(DEFAULT_ON); state.unlit = false; state.district = "alle"; state.q = ""; $("q").value = "";
+  save(); drawUnlit(); drawBounds(); render(); map.fitBounds(bounds, { padding: [10, 10] });
+});
 $("toggleAll").addEventListener("click", () => {
   state.on = state.on.size ? new Set() : new Set(CATS.map(c => c[0])); save(); render();
 });
@@ -1155,9 +1165,11 @@ const LOW_PRIO = new Set(["spielplatz", "oepnv", "sport", "gruen"]);
 let lastVis = [];
 function drawPois() {
   const far = map.getZoom() < 14.5, hidden = far ? lastVis.filter(m => LOW_PRIO.has(m.feature.properties.category)) : [];
+  const openM = lastVis.find(m => m.isPopupOpen && m.isPopupOpen());   // Popup überlebt das Neuzeichnen (z. B. nach Klick in der Liste)
   poiGroup.clearLayers();
   for (const m of lastVis) { if (far && LOW_PRIO.has(m.feature.properties.category)) continue; m.setRadius(far ? 5 : 6); poiGroup.addLayer(m); }
   $("zoomNote").hidden = !hidden.length;
+  if (openM && poiGroup.hasLayer(openM)) openM.openPopup();
 }
 map.on("zoomend", drawPois);
 function render() {
@@ -1928,8 +1940,17 @@ function setView(v) {
   if (v === "zahlen") renderZahlen();
   drawBounds();
 }
-document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => { setView(t.dataset.view); setSheet(true); }));
-$("infoBtn").addEventListener("click", () => { setView($("viewUeber").hidden ? "ueber" : "orte"); setSheet(true); });
+let curView = "orte";
+document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
+  const v = t.dataset.view, changed = v !== curView; curView = v;
+  setView(v); setSheet(true);
+  // Zahlen und Schulwege brauchen den Überblick: nach Heranzoomen zurück auf Bezirk bzw. gewählten Stadtteil
+  if (changed && (v === "zahlen" || v === "schulweg") && map.getZoom() > 15) {
+    const f = stadtteile.find(x => x.properties.name === state.district) || bezirk;
+    map.fitBounds(L.geoJSON(f).getBounds(), { padding: [20, 20], animate: false });
+  }
+}));
+$("infoBtn").addEventListener("click", () => { curView = $("viewUeber").hidden ? "ueber" : "orte"; setView($("viewUeber").hidden ? "ueber" : "orte"); setSheet(true); });
 function openProposal() { $("proposal").hidden = false; $("proposal").scrollTop = 0; $("propTitle").setAttribute("tabindex", "-1"); $("propTitle").focus(); }
 function closeProposal() { $("proposal").hidden = true; map.invalidateSize(); }
 $("openProposal").addEventListener("click", openProposal);
