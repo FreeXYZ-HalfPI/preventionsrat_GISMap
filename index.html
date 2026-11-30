@@ -962,7 +962,7 @@ table.zt th { font-family: var(--font-display); font-weight: 600; font-size: 13p
 .panel-head .tabs { grid-column: 1 / -1; }
 h1 { font-size: 21px; margin-top: 2px; }
 .head-actions { display: flex; gap: 6px; align-items: center; }
-.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; overflow: visible; margin: 0 -16px; padding: 0 8px; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; overflow: visible; margin: 0 -16px; padding: 0 8px; }
 .tabs button { display: grid; justify-items: center; gap: 1px; padding: 7px 2px 6px; font-size: 14px; border-bottom-width: 3px; }
 .tabs .ti { font-size: 16px; line-height: 1; opacity: .75; }
 .tabs button[aria-selected="true"] .ti { color: var(--accent); opacity: 1; }
@@ -1113,12 +1113,20 @@ body.wiz-pin .wiz { max-height: 44vh; }
   .panel-head { grid-template-columns: minmax(0, 1fr) auto; }
   .panel-head > * { min-width: 0; }
   .head-actions { flex-wrap: wrap; justify-content: flex-end; }
-  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; }
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; }
   .tabs button { min-width: 0; padding-inline: 0; font-size: 13px; letter-spacing: 0; }
   .wiz-head h2 { overflow-wrap: anywhere; }
 }
 
 /* Entwurf/Demo-Hinweise */
+.draft-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--c-spielplatz); color: var(--ink); background: var(--paper); font-size: 11.5px; letter-spacing: .04em; vertical-align: 1px; }
+.tool-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 19px; line-height: 1; cursor: pointer; }
+.tool-btn:hover, .tool-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 760px) { .draft-pill { display: none; } }
+.hero { margin: 0; font-size: 15px; color: var(--ink-2); }
+details.more-info { font-size: 14px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
+details.more-info summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 28px; }
+details.more-info p { margin: 8px 0 0; }
 .demo-line { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.35; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px dashed var(--c-spielplatz); border-radius: 8px; padding: 5px 9px; }
 .demo-badge { position: absolute; z-index: 800; left: 56px; top: 12px; max-width: calc(100% - 130px); pointer-events: none; font: 700 12.5px/1.3 var(--font-body); background: var(--panel); color: var(--ink); border: 1px solid var(--c-spielplatz); border-radius: 8px; padding: 4px 9px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .stigma { font-weight: 700; color: var(--ink); }
@@ -1159,26 +1167,25 @@ body.wiz-pin .wiz { max-height: 44vh; }
   <aside class="panel" id="panel" tabindex="-1" aria-label="Orte, Themen, Schulwege und Zahlen">
     <div class="panel-head">
       <div class="titles">
-        <div class="eyebrow">Stadtbezirk <span id="bezNr"></span></div>
+        <div class="eyebrow">Stadtbezirk <span id="bezNr"></span> <span class="draft-pill">Entwurf</span></div>
         <h1><label class="sr-only" for="districtSwitch">Stadtbezirk wählen</label><select id="districtSwitch" class="dswitch"></select></h1>
       </div>
       <div class="head-actions">
-        <button class="btn small ghost" type="button" id="openProposal" hidden>Vorschlag</button>
+        <button class="tool-btn" type="button" id="infoBtn" aria-label="Über diese Karte" title="Über diese Karte" aria-pressed="false">ⓘ</button>
         <button class="sheet-toggle" id="sheetToggle" aria-expanded="true" aria-controls="panelBody">Filter</button>
       </div>
-      <p class="demo-line"><b>Entwurf/Vorschlag</b> für den Präventionsrat Buchholz-Kleefeld – nicht offiziell. Demo.</p>
       <div class="tabs" role="tablist" aria-label="Ansicht">
         <button type="button" role="tab" id="tab-orte" data-view="orte" aria-selected="true"><span class="ti" aria-hidden="true">◉</span>Orte</button>
-        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true">◆</span>Themen</button>
         <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-selected="false"><span class="ti" aria-hidden="true">▣</span>Schulwege</button>
         <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-selected="false"><span class="ti" aria-hidden="true">▤</span>Zahlen</button>
-        <button type="button" role="tab" id="tab-ueber" data-view="ueber" aria-selected="false"><span class="ti" aria-hidden="true">ⓘ</span>Über</button>
+        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true">◆</span>Themen</button>
       </div>
     </div>
     <div class="panel-body" id="viewThemen" hidden>
       <div class="callout" id="districtNote"></div>
       <div class="summary-row" id="issueSummary"></div>
-      <div class="callout"><b>Idee, noch keine Meldestelle.</b> Die Meldefunktion zeigt, wie es funktionieren könnte: Anwohnende beschreiben ein Thema und setzen einen Punkt, der Präventionsrat prüft die Meldung, erst danach erscheint sie mit Status auf der Karte. Defekte, Müll und Verkehr gehören zur Stadt, dafür könnte die Karte auf <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a> weiterleiten. In dieser Demo wird nichts gesendet.</div>
+      <p class="hero">Offene Themen im Bezirk, jeweils mit Quelle. Etwas aufgefallen? Melden Sie es (Demo, es wird nichts gesendet).</p>
+      <details class="more-info"><summary>Wie die Meldefunktion gedacht ist</summary><p>Anwohnende beschreiben ein Thema und setzen einen Punkt, der Präventionsrat prüft, erst danach erscheint es mit Status auf der Karte. Defekte, Müll und Verkehr gehören zur Stadt: <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a>.</p></details>
       <div class="row2"><button class="btn big" type="button" id="reportBtn">Problem melden</button><button class="btn ghost big" type="button" id="myReportsBtn">Meine Meldungen</button></div>
       <section class="report" id="mineBox" hidden aria-live="polite"></section>
       <section>
@@ -1197,7 +1204,8 @@ body.wiz-pin .wiz { max-height: 44vh; }
       </footer>
     </div>
     <div class="panel-body" id="viewSchulweg" hidden>
-      <div class="callout"><b>Schulwegsicherheit und Beleuchtung.</b> Die Karte zeigt um jede Schule eine Kernzone (100 m, Bringen und Abholen) und ein Schulumfeld (300 m, Weg zu Fuß und mit dem Rad). Der <b>Prüfbedarf</b> ist ein Hinweis, wo sich eine Begehung lohnt. Er ist keine amtliche Unfallanalyse und beruht auf OpenStreetMap-Daten.</div>
+      <p class="hero">Wo lohnt sich eine Begehung? Farbe = Prüfbedarf rund um jede Schule.</p>
+      <details class="more-info"><summary>So lesen Sie die Karte</summary><p>Um jede Schule liegt eine Kernzone (100 m, Bringen und Abholen) und ein Schulumfeld (300 m, Weg zu Fuß und mit dem Rad). Der <b>Prüfbedarf</b> ist ein Hinweis, keine amtliche Unfallanalyse, und beruht auf OpenStreetMap-Daten.</p></details>
       <section class="report" id="percBox" hidden></section>
       <section>
         <div class="group-label">Ebenen</div>
@@ -1224,8 +1232,8 @@ body.wiz-pin .wiz { max-height: 44vh; }
       </footer>
     </div>
     <div class="panel-body" id="viewZahlen" hidden>
-      <div class="callout"><b>Zahlen aus den Berichten der Stadt.</b> Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025. Wählen Sie einen Wert, dann färbt sich die Karte nach Stadtteil.</div>
-      <p class="note stigma">Hinweise für Begehungen, kein Ranking von Stadtteilen.</p>
+      <p class="hero">Wählen Sie eine Kennzahl, die Karte färbt sich nach Stadtteil.</p>
+      <details class="more-info"><summary>Woher die Zahlen kommen</summary><p>Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025 der Stadt. Hinweise für Begehungen, kein Ranking von Stadtteilen.</p></details>
       <section>
         <div class="group-label">Auf der Karte einfärben</div>
         <div class="seg" id="choroSel" role="group" aria-label="Kennzahl wählen"></div>
@@ -1245,6 +1253,7 @@ body.wiz-pin .wiz { max-height: 44vh; }
     </div>
     <div class="panel-body about" id="viewUeber" hidden>
       <div class="callout"><b>Über diese Karte.</b> Ein Entwurf/Vorschlag für den Präventionsrat Buchholz-Kleefeld. Nicht offiziell, nicht von der Stadt oder dem Präventionsrat herausgegeben.</div>
+      <button class="btn big" type="button" id="openProposal" hidden>Ausführlichen Vorschlag lesen</button>
       <h3>Wofür ist die Karte?</h3>
       <ul>
         <li>Orte im Stadtbezirk auf einen Blick: Schulen, Jugendzentren, Spielplätze, Haltestellen.</li>
@@ -1281,6 +1290,7 @@ body.wiz-pin .wiz { max-height: 44vh; }
     </div>
     <div class="panel-body" id="panelBody">
       <div class="orte-top">
+        <p class="hero">Finden Sie Schulen, Jugendtreffs, Beratung, Notfall- und Freizeitorte im Bezirk.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
         <div class="orte-sum"><span id="resTitle">Orte</span><button id="toggleAll" type="button">Alle aus</button></div>
       </div>
@@ -1289,9 +1299,8 @@ body.wiz-pin .wiz { max-height: 44vh; }
       <p class="note" id="zoomNote" hidden>Spielplätze, Haltestellen, Sportorte und Grünflächen erscheinen auf der Karte erst beim Heranzoomen.</p>
       <footer class="foot">
         Daten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Stand <span id="asof"></span>.
-        Fehlt ein Ort oder stimmt etwas nicht? Einträge lassen sich direkt in OpenStreetMap ergänzen, beim nächsten Datenabruf erscheinen sie hier.
-        <div style="margin-top:8px"><b>Entwurf/Vorschlag für den Präventionsrat Buchholz-Kleefeld – nicht offiziell.</b></div>
-        <div class="credit" style="margin-top:8px">Entwickelt von <b>Mohammad B. Saryazdi</b></div>
+        Fehlt ein Ort? In OpenStreetMap ergänzen, er erscheint beim nächsten Datenabruf.
+        <div class="credit" style="margin-top:6px">Entwurf, nicht offiziell · Entwickelt von <b>Mohammad B. Saryazdi</b></div>
       </footer>
     </div>
   </aside>
@@ -2541,6 +2550,7 @@ function setView(v) {
   $("viewSchulweg").hidden = v !== "schulweg";
   $("viewZahlen").hidden = v !== "zahlen";
   $("viewUeber").hidden = v !== "ueber";
+  $("infoBtn").setAttribute("aria-pressed", v === "ueber");
   if (v !== "themen") reportCancel();
   // each view shows only its own layers, so they don't drown among the places
   v === "orte" ? poiGroup.addTo(map) : map.removeLayer(poiGroup);
@@ -2551,6 +2561,7 @@ function setView(v) {
   drawBounds();
 }
 document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => { setView(t.dataset.view); setSheet(true); }));
+$("infoBtn").addEventListener("click", () => { setView($("viewUeber").hidden ? "ueber" : "orte"); setSheet(true); });
 function openProposal() { $("proposal").hidden = false; $("proposal").scrollTop = 0; $("propTitle").setAttribute("tabindex", "-1"); $("propTitle").focus(); }
 function closeProposal() { $("proposal").hidden = true; map.invalidateSize(); }
 $("openProposal").addEventListener("click", openProposal);
