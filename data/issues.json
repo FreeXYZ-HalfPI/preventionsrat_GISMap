@@ -57,9 +57,9 @@
     },
     {
       "id": "T6", "type": "problem", "status": "offen", "theme": "beleuchtung",
-      "title": "706 Wegeabschnitte ohne Beleuchtung",
+      "title": "Unbeleuchtete Wege in OpenStreetMap",
       "stadtteil": null, "coords": null, "layer": "unlit",
-      "summary": "In OpenStreetMap sind 706 Fuß- und Radwegabschnitte im Bezirk als unbeleuchtet erfasst. Nicht jeder davon ist ein Problem, aber sie zeigen, wo sich Begehungen lohnen.",
+      "summary": "In OpenStreetMap erfasste Fuß- und Radwegabschnitte im Bezirk als unbeleuchtet. Nicht jeder davon ist ein Problem, aber sie zeigen, wo sich Begehungen lohnen.",
       "owner": "noch nicht zugeordnet", "since": "Datenstand 2026",
       "next": "Ebene „Unbeleuchtete Wege“ einschalten und Prioritäten für Begehungen festlegen.",
       "sources": ["osm"]
