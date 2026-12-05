@@ -427,7 +427,12 @@ h1 { font-size: 21px; margin-top: 2px; }
 .wiz-nav .btn { flex: 1 1 140px; }
 .wiz-topics { display: grid; gap: 10px; }
 .topic { font: inherit; font-size: 18px; font-weight: 700; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
-.topic span { font-size: 26px; width: 34px; text-align: center; }
+.topic > span:first-child { font-size: 26px; width: 34px; min-width: 34px; text-align: center; }
+.topic-copy { display: grid; gap: 2px; min-width: 0; }
+.topic-copy b { font-size: 17px; line-height: 1.2; }
+.topic-copy small { font-size: 14px; line-height: 1.3; font-weight: 400; color: var(--ink-2); }
+.topic[aria-pressed="true"] .topic-copy small { color: var(--accent-ink); }
+.topic[aria-pressed="true"] .topic-copy b { color: var(--accent-ink); }
 .topic[aria-pressed="true"], .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 .wiz-q { font-weight: 700; font-size: 19px; }
 .wiz-q .opt { font-weight: 400; color: var(--ink-2); font-size: 16px; }
@@ -594,9 +599,9 @@ details.more-info p { margin: 8px 0 0; }
     <div class="panel-body" id="viewThemen" hidden>
       <div class="callout" id="districtNote"></div>
       <div class="summary-row" id="issueSummary"></div>
-      <p class="hero">Offene Themen im Bezirk, jeweils mit Quelle. Etwas aufgefallen? Melden Sie es (Demo, es wird nichts gesendet).</p>
-      <details class="more-info"><summary>Wie die Meldefunktion gedacht ist</summary><p>Anwohnende beschreiben ein Thema und setzen einen Punkt, der Präventionsrat prüft, erst danach erscheint es mit Status auf der Karte. Defekte, Müll und Verkehr gehören zur Stadt: <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a>.</p></details>
-      <div class="row2"><button class="btn big" type="button" id="reportBtn">Problem melden</button><button class="btn ghost big" type="button" id="myReportsBtn">Meine Meldungen</button></div>
+      <p class="hero">Was verändert sich im Stadtteil? Hier sehen Sie Themen, geplante Schritte und bereits umgesetzte Maßnahmen – mit Quellen und Zuständigkeit, soweit bekannt.</p>
+      <details class="more-info"><summary>Wie Rückmeldungen weitergehen sollen</summary><p>Eine Meldung soll sichtbar machen, was in der Nachbarschaft auffällt. Nach der Prüfung durch den Präventionsrat werden Zuständigkeit, nächster Schritt und spätere Rückmeldung zum Ergebnis ergänzt. Derzeit ist das Formular eine Vorschau: Es wird nichts an eine Stelle übermittelt. Für Schäden, Müll und defekte Infrastruktur nutzen Sie bitte <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a>.</p><p><b>Vorgesehener Ablauf:</b> Eingegangen → wird geprüft → nächste Schritte werden abgestimmt → umgesetzt oder mit Begründung abgeschlossen. Eine abgeschlossene Meldung sollte erklären, was sich vor Ort geändert hat.</p></details>
+      <div class="row2"><button class="btn big" type="button" id="reportBtn">Anliegen oder Idee teilen</button><button class="btn ghost big" type="button" id="myReportsBtn">Meine Meldungen</button></div>
       <section class="report" id="mineBox" hidden aria-live="polite"></section>
       <section>
         <div class="group-label">Status</div>
@@ -643,7 +648,7 @@ details.more-info p { margin: 8px 0 0; }
     </div>
     <div class="panel-body" id="viewZahlen" hidden>
       <p class="hero">Wählen Sie eine Kennzahl, die Karte färbt sich nach Stadtteil.</p>
-      <details class="more-info"><summary>Woher die Zahlen kommen</summary><p>Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025 der Stadt. Hinweise für Begehungen, kein Ranking von Stadtteilen.</p></details>
+      <details class="more-info"><summary>Hintergrund &amp; Daten</summary><p>Für alle, die genauer nachsehen möchten: Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025 der Stadt. Die Kennzahlen sind Gesprächsgrundlagen für Begehungen, kein Ranking von Stadtteilen. Quellen und Datenstände stehen weiter unten.</p></details>
       <section>
         <div class="group-label">Auf der Karte einfärben</div>
         <div class="seg" id="choroSel" role="group" aria-label="Kennzahl wählen"></div>
@@ -733,7 +738,7 @@ details.more-info p { margin: 8px 0 0; }
     <p class="sr-only" id="mapHelp">Alle Orte finden Sie auch als Liste im Bereich Orte. Mit den Pfeiltasten verschieben Sie die Karte, mit Plus und Minus zoomen Sie.</p>
  <div class="demo-badge" aria-hidden="true">Entwurf – nicht offiziell · Demo</div>
     <div class="map-tools" role="group" aria-label="Kartenwerkzeuge">
-      <button class="btn report-fab" type="button" id="fabReport"><span aria-hidden="true">＋</span> Problem melden</button>
+      <button class="btn report-fab" type="button" id="fabReport"><span aria-hidden="true">＋</span> Anliegen teilen</button>
       <button class="tool" type="button" id="themeBtn" title="Darstellung wechseln" aria-label="Darstellung wechseln: automatisch, hell oder dunkel"><span aria-hidden="true" id="themeIcon">◐</span></button>
       <button class="tool" type="button" id="locateBtn" title="Mein Standort" aria-label="Mein Standort anzeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button>
       <button class="tool" type="button" id="homeBtn" title="Ganzer Stadtbezirk" aria-label="Ganzen Stadtbezirk zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1309,6 +1314,10 @@ const STATUS = { neu: ["Neu gemeldet", "--st-neu"], offen: ["Offen", "--st-offen
 const ISS = DATA.issues;
 const iState = { status: "alle", type: "alle" };
 let liveIssues = [];
+const issueTitle = it => it.layer === "unlit" ? `${DATA.unlit.features.length} Wegeabschnitte ohne Beleuchtung` : it.title;
+const issueSummary = it => it.layer === "unlit"
+  ? `In OpenStreetMap sind ${DATA.unlit.features.length} Fuß- und Radwegabschnitte im Bezirk als unbeleuchtet erfasst. Nicht jeder davon ist ein Problem, aber sie zeigen, wo sich Begehungen lohnen.`
+  : it.summary;
 // Neue Meldungen aus dem Formular. Prototyp: nur im Browser dieses Geräts gespeichert; mit Server später für alle sichtbar.
 const LOCAL_KEY = "pa-lokal-" + DD.slug;
 const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; } catch (e) { return []; } };
@@ -1355,8 +1364,8 @@ const srcLinks = it => it.local ? "Neue Meldung, noch nicht geprüft. Im Prototy
   : (it.sources || []).map(k => ISS.sources[k]).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ");
 
 function issuePopup(it) {
-  return `<div class="pop" style="--cc:var(${STATUS[it.status][1]})">${pill(it)}<div class="pop-name">${esc(it.title)}</div>
-    <p style="margin:0 0 6px">${esc(it.summary)}</p>
+  return `<div class="pop" style="--cc:var(${STATUS[it.status][1]})">${pill(it)}<div class="pop-name">${esc(issueTitle(it))}</div>
+    <p style="margin:0 0 6px">${esc(issueSummary(it))}</p>
     <dl>${it.stadtteil ? `<dt>Stadtteil</dt><dd>${esc(it.stadtteil)}</dd>` : ""}${it.owner ? `<dt>Zuständig</dt><dd>${esc(it.owner)}</dd>` : ""}${it.since ? `<dt>Seit</dt><dd>${esc(it.since)}</dd>` : ""}${it.next ? `<dt>Nächster Schritt</dt><dd>${esc(it.next)}</dd>` : ""}</dl>
     ${it.approx ? `<div class="src">Lage ungefähr.</div>` : ""}<div class="src">Quelle: ${srcLinks(it)}</div></div>`;
 }
@@ -1389,10 +1398,10 @@ function renderIssues() {
   const order = { neu: -1, offen: 0, in_bearbeitung: 1, umgesetzt: 2 };
   const list = filteredIssues().sort((a, b) => order[a.status] - order[b.status] || (a.type > b.type ? 1 : -1));
   const card = it => `<li class="issue" style="--sc:var(${STATUS[it.status][1]})">
-      ${pill(it)}<h3>${esc(it.title)}</h3>
-      <div class="meta">${[it.stadtteil || "ganzer Stadtbezirk", it.owner, it.since].filter(Boolean).map(esc).join(" · ")}</div>
-      <p>${esc(it.summary)}</p>
-      ${it.next ? `<p class="next"><b>Nächster Schritt:</b> ${esc(it.next)}</p>` : ""}
+      ${pill(it)}<h3>${esc(issueTitle(it))}</h3>
+      <div class="meta">${[it.stadtteil || "ganzer Stadtbezirk", it.owner ? `Zuständig: ${it.owner}` : "", it.since ? `Zeitraum: ${it.since}` : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <p><b>${it.status === "umgesetzt" ? "Ergebnis:" : "Worum geht es?"}</b> ${esc(issueSummary(it))}</p>
+      ${it.next ? `<p class="next"><b>${it.status === "umgesetzt" ? "Weiter geht’s mit:" : "Nächster Schritt:"}</b> ${esc(it.next)}</p>` : ""}
       <div class="acts">${it.coords ? `<button class="btn small ghost" type="button" data-show="${esc(it.id)}">Auf Karte</button>` : ""}${it.layer === "unlit" ? `<button class="btn small ghost" type="button" data-layer="unlit">Ebene zeigen</button>` : ""}</div>
     </li>`;
   const official = list.filter(it => !it.local), mine = list.filter(it => it.local);
@@ -1465,12 +1474,12 @@ async function loadLive() {
 // gespeichert (Label "gemeldet"); Einsendung über die Schnittstelle DD.report_api (worker/report-worker.js)
 // oder, solange keine eingerichtet ist, über das vorbefüllte GitHub-Formular.
 const TOPICS = [
-  ["Beleuchtung / dunkle Wege", "💡", "Es ist zu dunkel"],
-  ["Müll / Verschmutzung", "🗑️", "Müll oder Schmutz"],
-  ["Verkehr / Schulweg", "🚸", "Verkehr oder Schulweg"],
-  ["Treffpunkt / Aufenthalt / Grünfläche", "🌳", "Treffpunkt, Park, Grünfläche"],
-  ["Barrierefreiheit", "♿", "Nicht barrierefrei"],
-  ["Sonstiges", "✎", "Etwas anderes"],
+  ["Beleuchtung / dunkle Wege", "💡", "Licht & dunkle Wege", "Zum Beispiel: eine Lampe ist defekt oder ein Weg wirkt abends zu dunkel."],
+  ["Müll / Verschmutzung", "🗑️", "Sauberkeit & Pflege", "Zum Beispiel: wiederkehrender Müll oder eine ungepflegte Grünfläche."],
+  ["Verkehr / Schulweg", "🚸", "Verkehr & Schulwege", "Zum Beispiel: eine schwer einsehbare Querung oder ein unsicherer Schulweg."],
+  ["Treffpunkt / Aufenthalt / Grünfläche", "🌳", "Treffpunkte & Grünflächen", "Zum Beispiel: eine Sitzgelegenheit fehlt oder ein Platz könnte einladender sein."],
+  ["Barrierefreiheit", "♿", "Barrierefreiheit", "Zum Beispiel: ein Gehweg ist schwer passierbar oder eine Absenkung fehlt."],
+  ["Sonstiges", "✎", "Andere Beobachtung oder Idee", "Zum Beispiel: ein Ort fühlt sich unsicher an oder eine gute Lösung sollte bleiben."],
 ];
 const SINCE = ["Seit heute", "Seit einigen Tagen", "Seit einigen Wochen", "Seit einigen Monaten", "Schon sehr lange", "Weiß ich nicht"];
 // Stand einer Meldung, so wie die Anwohnenden ihn sehen (aus den Labels des Issues abgeleitet)
@@ -1501,7 +1510,7 @@ const nearestStreet = (lat, lon) => {
   for (const s of DATA.streets) { const d = (s[1] - lat) ** 2 + ((s[2] - lon) * 0.62) ** 2; if (d < bd) { bd = d; best = s[0]; } }
   return bd < 0.0035 ** 2 ? best : "";
 };
-const wizTitle = ["Problem melden", "Worum geht es?", "Wo ist das Problem?", "Erzählen Sie uns mehr", "Bitte prüfen Sie Ihre Meldung", "Vielen Dank"];
+const wizTitle = ["Anliegen teilen", "Worum geht es?", "Wo ist der Ort?", "Erzählen Sie mehr", "Bitte prüfen Sie Ihre Angaben", "Vorschau"];
 function wizBar(next, nextLabel, nextOk) {
   return `<div class="wiz-nav">${wiz.step > 0 && wiz.step < 5 ? `<button class="btn ghost big" type="button" data-w="back">← Zurück</button>` : ""}
     ${next ? `<button class="btn big${nextOk ? "" : " off"}" type="button" data-w="${next}" aria-disabled="${!nextOk}">${nextLabel}</button>` : ""}</div>
@@ -1516,10 +1525,10 @@ function wizRender() {
       <li><b>Städtische Anliegen</b> (Lampe, Müll, Verkehr): <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a>. <i>Möglichkeit: Die Karte könnte von hier direkt dorthin weiterleiten.</i></li>
       <li><b>Straßenlampe aus?</b> <a href="${URL_LICHT}" target="_blank" rel="noopener">Direkt der Stadt melden</a></li>
       <li><b>Schlagloch, Schaden, wilder Müll?</b> <a href="${URL_MAENGEL}" target="_blank" rel="noopener">Mängelhinweiskarte der Stadt</a></li>
-      <li><b>Alles andere</b> (eine dunkle Ecke, ein gefährlicher Schulweg, eine Idee) könnten Sie hier melden, ohne Personen zu nennen. Es dauert etwa 3 Minuten.</li></ul>`;
+      <li><b>Beobachtungen und Ideen</b> (zum Beispiel eine dunkle Ecke, ein schwieriger Schulweg oder ein Wunsch für den Stadtteil) können Sie in dieser Vorschau ausprobieren. Es dauert etwa 3 Minuten; Ihre Eingabe wird nicht übermittelt.</li></ul>`;
     nav = `<div class="wiz-nav"><button class="btn big" type="button" data-w="next">Los geht’s</button></div>`;
   } else if (s === 1) {
-    body = `<div class="wiz-topics">${TOPICS.map(t => `<button type="button" class="topic" data-topic="${esc(t[0])}" aria-pressed="${wiz.thema === t[0]}"><span aria-hidden="true">${t[1]}</span>${esc(t[2])}</button>`).join("")}</div>`;
+    body = `<div class="wiz-topics">${TOPICS.map(t => `<button type="button" class="topic" data-topic="${esc(t[0])}" aria-pressed="${wiz.thema === t[0]}"><span aria-hidden="true">${t[1]}</span><span class="topic-copy"><b>${esc(t[2])}</b><small>${esc(t[3])}</small></span></button>`).join("")}</div>`;
     body += /Beleuchtung|Müll|Verkehr/.test(wiz.thema) ? `<p class="wiz-help">Hinweis: Defekte, Müll und Verkehrsmängel gehören zur Stadt. Möglicher Weg: <a href="https://www.hannover-hinweis.de/" target="_blank" rel="noopener">hannover-hinweis.de</a>.</p>` : "";
     body += `<p class="wiz-help">Bitte nennen Sie keine Personen und keine Nachbarn, es geht um Orte.</p>`;
     nav = wizBar("next", "Weiter", !!wiz.thema);
@@ -1557,10 +1566,10 @@ function wizRender() {
       ${api && !PROTO ? "" : `<button class="btn ghost" type="button" data-w="copy">Text kopieren</button>`}`;
   } else {
     const r = wiz.result || {};
-    body = PROTO ? `<p class="wiz-big">Ihre Meldung steht jetzt auf der Karte.</p>
-      <p>Sie ist als <b>„Neu gemeldet“</b> sichtbar und in der Liste unter „Themen“ eingetragen. So sehen alle, dass das Problem schon gemeldet ist.</p>
-      <p class="wiz-proto"><b>Prototyp:</b> Die Meldung ist nur auf diesem Gerät gespeichert und wurde nicht gesendet. Mit dem Server später sehen sie alle, und Sie können den Stand verfolgen: Gemeldet, Eingegangen, Geprüft, Erledigt oder Abgelehnt.</p>
-      <p>Haben Sie Ideen oder Wünsche zum Formular? Schreiben Sie uns über die Seite des Stadtbezirks.</p>`
+    body = PROTO ? `<p class="wiz-big">Ihre Rückmeldung wurde in dieser Vorschau gespeichert.</p>
+      <p>Sie können sie auf der Karte dieses Geräts ansehen. Andere Menschen und zuständige Stellen sehen diesen Eintrag nicht.</p>
+      <p class="wiz-proto"><b>Wichtig:</b> Die Vorschau wird nicht übermittelt und löst keine Bearbeitung aus. Für einen späteren öffentlichen Ablauf sollten Sie den Stand, die zuständige Stelle, den nächsten Schritt und das Ergebnis nachvollziehen können.</p>
+      <p>Der vorgesehene Ablauf: Eingegangen → Prüfung → nächste Schritte abgestimmt → umgesetzt oder mit Begründung abgeschlossen. Ein Abschluss sollte beschreiben, was sich vor Ort verändert hat.</p>`
       : r.number ? `<p class="wiz-big">Ihre Meldung hat die Nummer <b>#${r.number}</b>.</p>
       <p>Aktueller Stand: <b>${RSTATUS.gemeldet[0]}</b>. ${RSTATUS.gemeldet[1]}</p>
       <p>Unter <b>„Meine Meldungen“</b> sehen Sie jederzeit, wie weit es ist.</p>`
@@ -1865,10 +1874,10 @@ const mList = ids => ids.map(k => `<li>${esc(MEAS[k][0])}</li>`).join("");
 function schoolFacts(s) {
   const f = [];
   f.push(`${s.unbeleuchtet_m.toLocaleString("de-DE")} m unbeleuchtete Wege im Umfeld`);
-  if (s.hauptstrassen && s.hauptstrassen.length) f.push("Hauptstraße: " + s.hauptstrassen.join(", "));
-  if (s.haltestellen) f.push(`${s.haltestellen} Haltestellen`);
-  if (s.kitas) f.push(`${s.kitas} Kitas`);
-  if (s.spielplaetze) f.push(`${s.spielplaetze} Spielplätze`);
+  if (s.hauptstrassen && s.hauptstrassen.length) f.push(`${s.hauptstrassen.length === 1 ? "Hauptstraße" : "Hauptstraßen"}: ` + s.hauptstrassen.join(", "));
+  if (s.haltestellen) f.push(`${s.haltestellen} ${s.haltestellen === 1 ? "Haltestelle" : "Haltestellen"}`);
+  if (s.kitas) f.push(`${s.kitas} ${s.kitas === 1 ? "Kita" : "Kitas"}`);
+  if (s.spielplaetze) f.push(`${s.spielplaetze} ${s.spielplaetze === 1 ? "Spielplatz" : "Spielplätze"}`);
   return f;
 }
 function schoolPopup(s) {
