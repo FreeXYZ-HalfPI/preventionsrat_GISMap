@@ -76,9 +76,14 @@ h1, .dtitle { font-weight: 900; font-size: 24px; line-height: 1.15; }
 
 /* Symbole auf der Karte */
 .pin-wrap { background: none; border: 0; }
-.cpin { display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: var(--pin-bg); color: var(--pin-ink); border: 3px solid var(--panel); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+.cpin { display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: var(--poi-color, var(--pin-bg)); color: var(--poi-ink, var(--pin-ink)); border: 3px solid var(--panel); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
 .cpin.sm { width: 24px; height: 24px; border-width: 2px; }
 .cpin svg { display: block; }
+.pcluster-wrap { background: none; border: 0; }
+.pcluster { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--panel); border-radius: 50%; background: var(--cluster-gradient); box-shadow: 0 2px 7px rgba(0,0,0,.4); color: #17212b; cursor: pointer; }
+.pcluster > span { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 4px; border-radius: 50%; background: var(--panel); font: 800 13px/1 var(--font-body); box-shadow: 0 0 0 1px rgba(20,29,43,.12); }
+.pcluster:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pcluster:hover { transform: scale(1.08); }
 .pop-cat { display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 14px; letter-spacing: .05em; color: var(--accent); }
 .leaflet-popup-content { font-size: 16px; }
 .pop-name { font-size: 19px; }
@@ -590,13 +595,13 @@ details.more-info p { margin: 8px 0 0; }
         <button class="sheet-toggle" id="sheetToggle" aria-expanded="true" aria-controls="panelBody">Filter</button>
       </div>
       <div class="tabs" role="tablist" aria-label="Ansicht">
-        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-selected="true"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Orte</button>
-        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span>Schulwege</button>
-        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M2 21h20"/></svg></span>Zahlen</button>
-        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-selected="false"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>Themen</button>
+        <button type="button" role="tab" id="tab-orte" data-view="orte" aria-controls="panelBody" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Orte</button>
+        <button type="button" role="tab" id="tab-schulweg" data-view="schulweg" aria-controls="viewSchulweg" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg></span>Schulwege</button>
+        <button type="button" role="tab" id="tab-zahlen" data-view="zahlen" aria-controls="viewZahlen" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M2 21h20"/></svg></span>Zahlen</button>
+        <button type="button" role="tab" id="tab-themen" data-view="themen" aria-controls="viewThemen" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>Themen</button>
       </div>
     </div>
-    <div class="panel-body" id="viewThemen" hidden>
+    <div class="panel-body" id="viewThemen" role="tabpanel" aria-labelledby="tab-themen" tabindex="0" hidden>
       <div class="callout" id="districtNote"></div>
       <div class="summary-row" id="issueSummary"></div>
       <p class="hero">Was verändert sich im Stadtteil? Hier sehen Sie Themen, geplante Schritte und bereits umgesetzte Maßnahmen – mit Quellen und Zuständigkeit, soweit bekannt.</p>
@@ -618,7 +623,7 @@ details.more-info p { margin: 8px 0 0; }
         Themen und Maßnahmen stammen aus den im Eintrag genannten Quellen (Tätigkeitsberichte, Sitzungsunterlagen des Stadtbezirksrats), Stand <span id="issuesAsof"></span>. Jeder Eintrag nennt seine Quelle. Idee für später: Meldungen von Anwohnenden erscheinen erst, nachdem der Präventionsrat sie geprüft hat (Ablauf mit dem Präventionsrat abzustimmen).
       </footer>
     </div>
-    <div class="panel-body" id="viewSchulweg" hidden>
+    <div class="panel-body" id="viewSchulweg" role="tabpanel" aria-labelledby="tab-schulweg" tabindex="0" hidden>
       <p class="hero">Wo lohnt sich eine Begehung? Farbe = Prüfbedarf rund um jede Schule.</p>
       <details class="more-info"><summary>So lesen Sie die Karte</summary><p>Um jede Schule liegt eine Kernzone (100 m, Bringen und Abholen) und ein Schulumfeld (300 m, Weg zu Fuß und mit dem Rad). Der <b>Prüfbedarf</b> ist ein Hinweis, keine amtliche Unfallanalyse, und beruht auf OpenStreetMap-Daten.</p></details>
       <section class="report" id="percBox" hidden></section>
@@ -646,7 +651,7 @@ details.more-info p { margin: 8px 0 0; }
         Grundlage: OpenStreetMap-Daten (Schulen, Haltestellen, Wege, Hauptstraßen, Querungen), Stand <span id="swAsof"></span>. Kennzahlen zu Unfällen und Bevölkerung im Tab „Zahlen“.
       </footer>
     </div>
-    <div class="panel-body" id="viewZahlen" hidden>
+    <div class="panel-body" id="viewZahlen" role="tabpanel" aria-labelledby="tab-zahlen" tabindex="0" hidden>
       <p class="hero">Wählen Sie eine Kennzahl, die Karte färbt sich nach Stadtteil.</p>
       <details class="more-info"><summary>Hintergrund &amp; Daten</summary><p>Für alle, die genauer nachsehen möchten: Strukturdaten 2026 (Stand 2024 und 2025), Sozialbericht 2023 und Sicherheitsbericht 2025 der Stadt. Die Kennzahlen sind Gesprächsgrundlagen für Begehungen, kein Ranking von Stadtteilen. Quellen und Datenstände stehen weiter unten.</p></details>
       <section>
@@ -666,7 +671,7 @@ details.more-info p { margin: 8px 0 0; }
       </section>
       
     </div>
-    <div class="panel-body about" id="viewUeber" hidden>
+    <div class="panel-body about" id="viewUeber" role="region" aria-labelledby="infoBtn" tabindex="-1" hidden>
       <div class="callout"><b>Über diese Karte.</b> Ein Entwurf/Vorschlag für den Präventionsrat Buchholz-Kleefeld. Nicht offiziell, nicht von der Stadt oder dem Präventionsrat herausgegeben.</div>
       <button class="btn big" type="button" id="openProposal" hidden>Ausführlichen Vorschlag lesen</button>
       <h3>Wofür ist die Karte?</h3>
@@ -703,7 +708,7 @@ details.more-info p { margin: 8px 0 0; }
       </ul>
       <p class="note">Kontakt: <span id="ueMail"></span> · <a href="__ROOT__impressum.html">Impressum</a> · <a href="__ROOT__datenschutz.html">Datenschutz</a></p>
     </div>
-    <div class="panel-body" id="panelBody">
+    <div class="panel-body" id="panelBody" role="tabpanel" aria-labelledby="tab-orte" tabindex="0">
       <div class="orte-top">
         <p class="hero">Orte im Bezirk finden. Wählen Sie, was auf der Karte erscheinen soll.</p>
         <input class="search" id="q" type="search" placeholder="Suchen: Schule, Jugendzentrum, Straße …" aria-label="Orte suchen" autocomplete="off">
@@ -987,7 +992,7 @@ const LABEL = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const state = { district: "alle", q: "", on: new Set(DEFAULT_ON), unlit: false, sel: null };
-try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("pa-" + DD.slug) || "null"); if (s) { state.on = new Set(s.on); state.district = s.district || "alle"; state.unlit = !!s.unlit; } } catch (e) {}
 const save = () => { try { localStorage.setItem("pa-" + DD.slug, JSON.stringify({ on: [...state.on], district: state.district, unlit: state.unlit })); } catch (e) {} };
 
 // ---------- map + self-drawn basemap ----------
@@ -1152,20 +1157,25 @@ const ICONS = {
   unlit: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
 };
 const ico = (k, s = 24) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
-const pinIcon = (k, small) => L.divIcon({ className: "pin-wrap", html: `<span class="cpin${small ? " sm" : ""}">${ico(k, small ? 14 : 19)}</span>`, iconSize: small ? [24, 24] : [34, 34], iconAnchor: small ? [12, 12] : [17, 17] });
+const POI_FAMILY = { jugend: "kinder", bildung: "kinder", soziales: "kinder", religion: "kinder", sicherheit: "sicherheit", gesundheit: "sicherheit", spielplatz: "freizeit", sport: "freizeit", gruen: "freizeit", oepnv: "alltag", nachtleben: "alltag", infra: "alltag" };
+const POI_COLOR = { kinder: ["#E0AA17", "#20252B"], sicherheit: ["#D63C45", "#FFFFFF"], freizeit: ["#A7D98E", "#203020"], alltag: ["#252A31", "#FFFFFF"] };
+const pinIcon = (k, small) => {
+  const [color, ink] = POI_COLOR[POI_FAMILY[k]] || ["#252A31", "#FFFFFF"];
+  return L.divIcon({ className: "pin-wrap", html: `<span class="cpin${small ? " sm" : ""}" style="--poi-color:${color};--poi-ink:${ink}">${ico(k, small ? 14 : 19)}</span>`, iconSize: small ? [24, 24] : [34, 34], iconAnchor: small ? [12, 12] : [17, 17] });
+};
 // Ring um den gewählten Ort: sonst geht der kleine Punkt im Gebäude- und Straßengewirr unter
 let selRing = null;
 function ringAt(m) { ringOff(); selRing = L.circleMarker(m.getLatLng(), { pane: "pois", interactive: false, radius: 24, weight: 3, color: css("--accent"), fill: false, opacity: 0.95 }).addTo(map); }
 function ringOff() { if (selRing) { map.removeLayer(selRing); selRing = null; } }
 const markers = DATA.pois.features.map(f => {
   const p = f.properties, [lon, lat] = f.geometry.coordinates;
-  const m = L.marker([lat, lon], { icon: pinIcon(p.category, false), pane: "pois" }); m._small = false;
+  const m = L.marker([lat, lon], { icon: pinIcon(p.category, false), pane: "pois", title: titleOf(p), alt: titleOf(p) }); m._small = false;
   m.feature = f; m.bindPopup(() => popup(p), { maxWidth: 300 });
   m.on("popupopen", () => ringAt(m)); m.on("popupclose", () => ringOff());
   p._search = [p.name, typeOf(p), p.operator, p["addr:street"], LABEL[p.category]].filter(Boolean).join(" ").toLowerCase();
   return m;
 });
-function styleMarkers() {}   // Farben der Symbole kommen aus CSS (--pin-bg, --pin-ink)
+function styleMarkers() {}   // Farben und Symbole richten sich nach der Themenfamilie
 const poiGroup = L.layerGroup().addTo(map);
 
 function visible() {
@@ -1207,7 +1217,8 @@ function inScope(m) {
 function placeRow(m) {
   const p = m.feature.properties;
   const sub = [p.name ? typeOf(p) : null, addr(p).split(",")[0], state.district === "alle" ? p.stadtteil : null].filter(Boolean).join(" · ");
-  return `<li><button type="button" data-i="${markers.indexOf(m)}"><span class="rico">${ico(p.category, 22)}</span><span class="t">${esc(titleOf(p))}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button></li>`;
+  const [color, ink] = POI_COLOR[POI_FAMILY[p.category]] || ["#252A31", "#FFFFFF"];
+  return `<li><button type="button" data-i="${markers.indexOf(m)}"><span class="rico" style="background:${color};color:${ink}">${ico(p.category, 22)}</span><span class="t">${esc(titleOf(p))}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button></li>`;
 }
 function setPick(open) {
   pickOpen = open; $("pickPanel").hidden = !open; $("pickBtn").setAttribute("aria-expanded", open);
@@ -1217,7 +1228,7 @@ function renderCats() {
   const scoped = markers.filter(inScope);
   const inDistrict = markers.filter(m => state.district === "alle" || m.feature.properties.stadtteil === state.district);
   const cnt = {}; inDistrict.forEach(m => cnt[m.feature.properties.category] = (cnt[m.feature.properties.category] || 0) + 1);
-  const tile = (k, name, n, on) => `<button type="button" class="tile" data-k="${k}" aria-pressed="${on}">${ico(k, 30)}<span class="tl">${name}</span><span class="tc">${n}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+  const tile = (k, name, n, on) => { const [color] = POI_COLOR[POI_FAMILY[k]] || ["#252A31"]; return `<button type="button" class="tile" data-k="${k}" aria-pressed="${on}">${ico(k, 30).replace('class="ic"', `class="ic" style="color:${color}"`)}<span class="tl">${name}</span><span class="tc">${n}</span><span class="tick" aria-hidden="true">✓</span></button>`; };
   const active = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k;
   $("pickGrid").innerHTML = FAMILIES.map(([title, keys]) => `<div class="pick-fam"><h4>${title}</h4><div class="pick-tiles">${keys.map(k => tile(k, LABEL[k], cnt[k] || 0, state.on.has(k))).join("")}</div></div>`).join("")
     + `<div class="pick-fam"><h4>Zusätzlich</h4><div class="pick-tiles">${tile("unlit", "Unbeleuchtete Wege", DATA.unlit.features.length, state.unlit)}</div></div>`;
@@ -1260,7 +1271,8 @@ $("cats").addEventListener("click", e => {
   if (e.target.closest("[data-all]")) { state.on = new Set(CATS.map(c => c[0])); save(); render(); return; }
   if (e.target.id === "resetSearch") { state.q = ""; $("q").value = ""; state.district = "alle"; state.on = new Set(DEFAULT_ON); save(); render(); return; }
   const b = e.target.closest("button[data-i]"); if (!b) return;
-  const m = markers[+b.dataset.i]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 17)); m.openPopup();
+  const m = markers[+b.dataset.i], open = () => { if (!poiGroup.hasLayer(m)) drawPois(); if (poiGroup.hasLayer(m)) m.openPopup(); };
+  if (map.getZoom() < 16 || !poiGroup.hasLayer(m)) { map.once("moveend", open); map.setView(m.getLatLng(), Math.max(map.getZoom(), 16)); } else open();
   if (matchMedia("(max-width: 760px)").matches) setSheet(false);
 });
 $("resetView").addEventListener("click", () => {
@@ -1284,7 +1296,43 @@ function drawPois() {
   const far = map.getZoom() < 14.5, hidden = far ? lastVis.filter(m => LOW_PRIO.has(m.feature.properties.category)) : [];
   const openM = lastVis.find(m => m.isPopupOpen && m.isPopupOpen());   // Popup überlebt das Neuzeichnen (z. B. nach Klick in der Liste)
   poiGroup.clearLayers();
-  for (const m of lastVis) { if (far && LOW_PRIO.has(m.feature.properties.category)) continue; if (m._small !== far) { m.setIcon(pinIcon(m.feature.properties.category, far)); m._small = far; } poiGroup.addLayer(m); }
+  const candidates = lastVis.filter(m => !(far && LOW_PRIO.has(m.feature.properties.category)));
+  const zoom = map.getZoom(), radius = zoom <= 10 ? 64 : zoom <= 12 ? 54 : zoom <= 14 ? 44 : 34;
+  const parent = candidates.map((_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  const join = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[b] = a; };
+  if (zoom < 16) {
+    const cells = new Map(), points = candidates.map(m => map.latLngToContainerPoint(m.getLatLng()));
+    points.forEach((p, i) => {
+      const x = Math.floor(p.x / radius), y = Math.floor(p.y / radius);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        for (const j of cells.get(`${x + dx},${y + dy}`) || []) if (p.distanceTo(points[j]) <= radius) join(i, j);
+      }
+      const key = `${x},${y}`; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(i);
+    });
+  }
+  const groups = new Map(); candidates.forEach((m, i) => { const root = find(i); if (!groups.has(root)) groups.set(root, []); groups.get(root).push(m); });
+  for (const group of groups.values()) {
+    if (group.length < 2) {
+      const m = group[0];
+      if (m._small !== far) { m.setIcon(pinIcon(m.feature.properties.category, far)); m._small = far; }
+      poiGroup.addLayer(m); continue;
+    }
+    const counts = new Map();
+    for (const m of group) { const family = POI_FAMILY[m.feature.properties.category] || "alltag"; counts.set(family, (counts.get(family) || 0) + 1); }
+    const slices = [...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([family, count]) => ({ color: POI_COLOR[family][0], count }));
+    let start = 0;
+    const gradient = slices.map(s => { const end = start + s.count / group.length * 100; const stop = `${s.color} ${start.toFixed(1)}% ${end.toFixed(1)}%`; start = end; return stop; }).join(", ");
+    const center = L.latLngBounds(group.map(m => m.getLatLng())).getCenter();
+    const label = `${group.length} Orte, nach Familien farblich gruppiert. Zum Vergrößern anklicken.`;
+    const icon = L.divIcon({ className: "pcluster-wrap", html: `<span class="pcluster" style="--cluster-gradient:conic-gradient(${gradient})"><span>${group.length}</span></span>`, iconSize: [44, 44], iconAnchor: [22, 22] });
+    const cluster = L.marker(center, { pane: "pois", icon, title: label, alt: label, keyboard: true, riseOnHover: true });
+    cluster.on("click", () => {
+      const bounds = L.latLngBounds(group.map(m => m.getLatLng()));
+      if (bounds.getNorthEast().equals(bounds.getSouthWest())) map.setView(center, Math.min(17, zoom + 2));
+      else map.flyToBounds(bounds, { padding: [64, 64], maxZoom: Math.min(17, zoom + 3), duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.45 });
+    });
+    poiGroup.addLayer(cluster);
+  }
   $("zoomNote").hidden = !hidden.length;
   if (openM && poiGroup.hasLayer(openM)) openM.openPopup();
 }
@@ -1310,7 +1358,7 @@ const REPO = "FreeXYZ-HalfPI/preventionsrat_GISMap";
 const URL_LICHT = "https://www.hannover.de/Leben-in-der-Region-Hannover/Verwaltungen-Kommunen/Die-Verwaltung-der-Landeshauptstadt-Hannover/Dezernate-und-Fachbereiche-der-LHH/Stadtentwicklung-und-Bauen/Fachbereich-Tiefbau/Service/St%C3%B6rungen-der-Stra%C3%9Fenbeleuchtung-melden";
 const URL_MAENGEL = "https://www.hannover.de/Leben-in-der-Region-Hannover/B%C3%BCrger-Service/B%C3%BCrger-Service-in-der-Landeshauptstadt-Hannover/Ideen-und-Beschwerden/M%C3%A4ngelhinweiskarte";
 const URL_PBK = DD.praeventionsrat.url;
-const STATUS = { neu: ["Neu gemeldet", "--st-neu"], offen: ["Offen", "--st-offen"], in_bearbeitung: ["In Bearbeitung", "--st-bearb"], umgesetzt: ["Umgesetzt", "--st-umgesetzt"] };
+const STATUS = { neu: ["Neu gemeldet", "--st-neu"], offen: ["Offen", "--st-offen"], geprueft: ["Geprüft", "--st-bearb"], in_bearbeitung: ["In Bearbeitung", "--st-bearb"], umgesetzt: ["Umgesetzt", "--st-umgesetzt"] };
 const ISS = DATA.issues;
 const iState = { status: "alle", type: "alle" };
 let liveIssues = [];
@@ -1388,14 +1436,14 @@ function renderIssueFilters() {
   const seg = (el, opts, key) => {
     $(el).innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${iState[key] === v}">${l}</button>`).join("");
   };
-  seg("statusFilter", [["alle", "Alle"], ...(cnt(i => i.status === "neu") ? [["neu", `Neu gemeldet (${cnt(i => i.status === "neu")})`]] : []), ["offen", `Offen (${cnt(i => i.status === "offen")})`], ["in_bearbeitung", `In Bearbeitung (${cnt(i => i.status === "in_bearbeitung")})`], ["umgesetzt", `Umgesetzt (${cnt(i => i.status === "umgesetzt")})`]], "status");
+  seg("statusFilter", [["alle", "Alle"], ...(cnt(i => i.status === "neu") ? [["neu", `Neu gemeldet (${cnt(i => i.status === "neu")})`]] : []), ["offen", `Offen (${cnt(i => i.status === "offen")})`], ...(cnt(i => i.status === "geprueft") ? [["geprueft", `Geprüft (${cnt(i => i.status === "geprueft")})`]] : []), ["in_bearbeitung", `In Bearbeitung (${cnt(i => i.status === "in_bearbeitung")})`], ["umgesetzt", `Umgesetzt (${cnt(i => i.status === "umgesetzt")})`]], "status");
   seg("typeFilter", [["alle", "Alle"], ["problem", "Probleme"], ["massnahme", "Maßnahmen"]], "type");
   $("issueSummary").innerHTML = `<span><b>${cnt(i => i.type === "problem" && !i.live && !i.local)}</b> Themen</span><span><b>${cnt(i => i.type === "massnahme")}</b> Maßnahmen</span><span><b>${liveIssues.length}</b> geprüfte Meldungen</span>${localIssues.length ? `<span><b>${localIssues.length}</b> neu gemeldet</span>` : ""}`;
   $("localNote").innerHTML = localIssues.length ? `Neu gemeldete Probleme sind auf der Karte sichtbar. Im Prototyp nur auf diesem Gerät. <button class="btn small ghost" type="button" id="localClear">Meine Test-Meldungen löschen</button>` : "";
 }
 function renderIssues() {
   renderIssueFilters();
-  const order = { neu: -1, offen: 0, in_bearbeitung: 1, umgesetzt: 2 };
+  const order = { neu: -1, offen: 0, geprueft: 0.5, in_bearbeitung: 1, umgesetzt: 2 };
   const list = filteredIssues().sort((a, b) => order[a.status] - order[b.status] || (a.type > b.type ? 1 : -1));
   const card = it => `<li class="issue" style="--sc:var(${STATUS[it.status][1]})">
       ${pill(it)}<h3>${esc(issueTitle(it))}</h3>
@@ -1447,7 +1495,7 @@ function parseIssue(i) {
   const desc = field(i.body, "Was ist das Problem\\?"), idea = field(i.body, "Was schlagen Sie vor\\?");
   return {
     id: "GH" + i.number, number: i.number, live: true, url: i.html_url, type: "problem",
-    status: names.includes("umgesetzt") || i.state === "closed" ? "umgesetzt" : names.includes("in-bearbeitung") ? "in_bearbeitung" : "offen",
+    status: names.includes("umgesetzt") || i.state === "closed" ? "umgesetzt" : names.includes("in-bearbeitung") ? "in_bearbeitung" : names.includes("geprueft") ? "geprueft" : "offen",
     title: i.title.replace(/^\[Meldung\]\s*/, "") || field(i.body, "Ort") || "Meldung",
     summary: [field(i.body, "Thema"), field(i.body, "Ort"), desc.length > 280 ? desc.slice(0, 277) + "…" : desc, idea ? "Vorschlag: " + (idea.length > 160 ? idea.slice(0, 157) + "…" : idea) : ""].filter(Boolean).join(" · "),
     stadtteil: coords ? stadtteilAt(coords[0], coords[1]) : null, outside: !!coords && !inBezirk(coords[0], coords[1]), coords: coords && inBezirk(coords[0], coords[1]) ? coords : null,
@@ -2048,7 +2096,11 @@ $("choroSel").addEventListener("click", e => { const b = e.target.closest("butto
 
 // views: tabs + proposal overlay
 function setView(v) {
-  document.querySelectorAll(".tabs [role=tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.view === v));
+  if (v !== "ueber") document.querySelectorAll(".tabs [role=tab]").forEach(t => {
+    const active = t.dataset.view === v;
+    t.setAttribute("aria-selected", active);
+    t.tabIndex = active ? 0 : -1;
+  });
   $("panelBody").hidden = v !== "orte";
   $("viewThemen").hidden = v !== "themen";
   $("viewSchulweg").hidden = v !== "schulweg";
@@ -2065,6 +2117,18 @@ function setView(v) {
   drawBounds();
 }
 let curView = "orte";
+const tabList = document.querySelector(".tabs");
+tabList.addEventListener("keydown", e => {
+  const tabs = [...tabList.querySelectorAll("[role=tab]")], current = tabs.indexOf(e.target.closest("[role=tab]"));
+  if (current < 0) return;
+  let next = current;
+  if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = tabs.length - 1;
+  else return;
+  e.preventDefault(); tabs[next].focus(); tabs[next].click();
+});
 document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
   const v = t.dataset.view, changed = v !== curView; curView = v;
   setView(v); setSheet(true);
@@ -2074,7 +2138,11 @@ document.querySelectorAll(".tabs [role=tab]").forEach(t => t.addEventListener("c
     map.fitBounds(L.geoJSON(f).getBounds(), { padding: [20, 20], animate: false });
   }
 }));
-$("infoBtn").addEventListener("click", () => { curView = $("viewUeber").hidden ? "ueber" : "orte"; setView($("viewUeber").hidden ? "ueber" : "orte"); setSheet(true); });
+$("infoBtn").addEventListener("click", () => {
+  const opening = $("viewUeber").hidden;
+  setView(opening ? "ueber" : curView); setSheet(true);
+  if (opening) $("viewUeber").focus({ preventScroll: true });
+});
 function openProposal() { $("proposal").hidden = false; $("proposal").scrollTop = 0; $("propTitle").setAttribute("tabindex", "-1"); $("propTitle").focus(); }
 function closeProposal() { $("proposal").hidden = true; map.invalidateSize(); }
 $("openProposal").addEventListener("click", openProposal);

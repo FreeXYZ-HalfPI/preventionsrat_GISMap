@@ -41,8 +41,16 @@ def build():
     tel_line = f"<br>Telefon: {tel}" if tel else ""
     stand = html.escape(L.get("stand", ""))
     who = f"<address>{name}<br>{strasse}<br>{ort}<br>E-Mail: {mail}{tel_line}</address>"
+    contact_missing = any(not L.get(key, "").strip() for key in ("strasse", "plz_ort", "email"))
+    contact_note = ("<p class=\"note\"><b>Unvollständig:</b> Anschrift und Kontakt-E-Mail wurden aus Datenschutzgründen entfernt. "
+                    "Eine freigegebene öffentliche Kontaktstelle muss vor einem Produktivbetrieb ergänzt werden.</p>" if contact_missing else "")
+    deletion_contact = (f"Für Löschanfragen schreiben Sie an {mail} und nennen Sie die Meldungsnummer."
+                        if L.get("email", "").strip() else "Eine Kontaktstelle für Löschanfragen ist noch nicht veröffentlicht.")
+    rights_contact = (f"Wenden Sie sich dafür an {mail}." if L.get("email", "").strip()
+                      else "Eine Kontaktstelle für Betroffenenanfragen ist noch nicht veröffentlicht.")
 
     impressum = f"""<h1>Impressum</h1>
+{contact_note}
 <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
 {who}
 <h2>Über dieses Angebot</h2>
@@ -52,10 +60,11 @@ def build():
 <h2>Haftung für Links</h2>
 <p>Diese Seite verweist auf externe Seiten. Auf deren Inhalte haben wir keinen Einfluss. Verantwortlich ist jeweils der Betreiber der verlinkten Seite. Bei Hinweisen auf Rechtsverstöße entfernen wir solche Links.</p>
 <h2>Urheberrecht und Lizenzen</h2>
-<p>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, Open Database License (ODbL). Kartenbibliothek: Leaflet (BSD-2-Clause). Schriften Atkinson Hyperlegible und Lexend: SIL Open Font License 1.1. Der Quelltext des Projekts liegt öffentlich auf <a href="https://github.com/FreeXYZ-HalfPI/preventionsrat_GISMap" rel="noopener">GitHub</a>.</p>
+<p>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, Open Database License (ODbL). Kartenbibliothek: Leaflet (BSD-2-Clause). Schriften Source Sans 3 und Merriweather: SIL Open Font License 1.1. Der Quelltext des Projekts liegt öffentlich auf <a href="https://github.com/FreeXYZ-HalfPI/preventionsrat_GISMap" rel="noopener">GitHub</a>.</p>
 <p class="note">Stand: {stand}</p>"""
 
     datenschutz = f"""<h1>Datenschutzerklärung</h1>
+{contact_note}
 <p class="note">Kurz gesagt: Diese Seite setzt keine Cookies, nutzt keine Werbe- oder Analysedienste und lädt keine Schriften oder Skripte von fremden Servern. Ihr Standort wird nur auf Ihren Knopfdruck im Browser verwendet und nicht gespeichert.</p>
 <h2>1. Verantwortlich</h2>
 {who}
@@ -72,13 +81,13 @@ def build():
 <h2>7. Meldeformular (Demo)</h2>
 <p><b>Das Meldeformular ist eine Demo. Es sendet nichts.</b> Was Sie eingeben, bleibt auf Ihrem Gerät (siehe Punkt 5). Das Formular zeigt nur, wie eine Meldefunktion aussehen könnte. Bevor es Meldungen übermittelt, wird diese Erklärung ergänzt: Verantwortlicher, eingesetzte Dienste (zum Beispiel Cloudflare als Auftragsverarbeiter und GitHub), Speicherdauer und Löschung. Das setzt eine Abstimmung mit dem Präventionsrat voraus. Bitte schreiben Sie auch in der Demo keine Namen, Kennzeichen oder Fotos von Personen und keine Angaben über Nachbarn. Kontaktdaten werden nicht abgefragt.</p>
 <h2>8. Wer liest Meldungen, und wie werden sie gelöscht?</h2>
-<p>Was Sie über die Links zu GitHub absenden (Punkt 9), lesen die Betreuenden dieses Atlas. Der Präventionsrat ist daran bisher nicht beteiligt. Auf der Karte erscheinen nur geprüfte Meldungen. Sie können jederzeit die Löschung Ihrer Meldung verlangen: Schreiben Sie an {mail} und nennen Sie die Meldungsnummer. Wir löschen oder anonymisieren sie dann bei GitHub. Weil Meldungen öffentlich waren, können Kopien bei Dritten (zum Beispiel Suchmaschinen oder Archiven) zeitweise bestehen bleiben, worauf wir keinen Einfluss haben. Geben Sie deshalb nie Namen, Kennzeichen oder Fotos von Personen an.</p>
+<p>Was Sie über die Links zu GitHub absenden (Punkt 9), lesen die Betreuenden dieses Atlas. Der Präventionsrat ist daran bisher nicht beteiligt. Auf der Karte erscheinen nur geprüfte Meldungen. {deletion_contact} Wir löschen oder anonymisieren sie dann bei GitHub. Weil Meldungen öffentlich waren, können Kopien bei Dritten (zum Beispiel Suchmaschinen oder Archiven) zeitweise bestehen bleiben, worauf wir keinen Einfluss haben. Geben Sie deshalb nie Namen, Kennzeichen oder Fotos von Personen an.</p>
 <h2>9. Einschätzungen und Meldungen über GitHub</h2>
 <p>Die Einschätzung „Wie fühlt sich dieser Ort abends an?“ öffnet auf Wunsch ein GitHub-Formular. Das ist die einzige Stelle der Demo, an der etwas übermittelt werden kann, und nur, wenn Sie dort selbst auf „Submit new issue“ klicken. Bitte nutzen Sie sie nur zum Ausprobieren. Wer dort etwas abgibt, benötigt ein Konto. Der Inhalt ist dann öffentlich lesbar, und GitHub verarbeitet Ihre Kontodaten nach seiner eigenen Datenschutzerklärung. Auf der Karte erscheinen Einschätzungen nur als Zahlen pro Ort und erst ab drei geprüften Antworten.</p>
 <h2>10. Externe Links</h2>
 <p>Wenn Sie einen Link zu einer anderen Seite anklicken (zum Beispiel hannover.de, hannover-hinweis.de oder OpenStreetMap), gilt dort die Datenschutzerklärung der jeweiligen Seite.</p>
 <h2>11. Ihre Rechte</h2>
-<p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Wenden Sie sich dafür an die oben genannte Adresse. Sie können sich außerdem bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+<p>Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). {rights_contact} Sie können sich außerdem bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
 <p class="note">Stand: {stand}</p>"""
 
     (ROOT / "impressum.html").write_text(page("Impressum", impressum), encoding="utf-8")
