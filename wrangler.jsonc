@@ -1,0 +1,19 @@
+{
+  "name": "praeventionsatlas-report",
+  "main": "worker/report-worker.js",
+  "compatibility_date": "2026-12-04",
+  "vars": {
+    "REPO": "FreeXYZ-HalfPI/preventionsrat_GISMap",
+    "ORIGIN": "https://freexyz-halfpi.github.io"
+  },
+  "ratelimits": [
+    {
+      "name": "REPORT_LIMITER",
+      "namespace_id": "2411275048",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
+}

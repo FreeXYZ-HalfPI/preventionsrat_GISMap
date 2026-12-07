@@ -29,10 +29,10 @@ Der Präventionsrat ändert den Status, indem er das Label am Issue setzt (GitHu
 ```bash
 for l in meldung gemeldet eingegangen geprueft in-bearbeitung umgesetzt abgelehnt; do gh label create $l --repo FreeXYZ-HalfPI/preventionsrat_GISMap 2>/dev/null; done
 ```
-**Absenden ohne GitHub-Konto:** `worker/report-worker.js` ist ein kleiner Cloudflare Worker (Free-Plan), der die Meldung als Issue anlegt. Er prüft Thema, Ort (liegt im Bezirk), Textlänge und ein Honeypot-Feld und akzeptiert nur Anfragen von der Seite der Karte.
+**Absenden ohne GitHub-Konto:** `worker/report-worker.js` ist ein Cloudflare Worker, der die Meldung als Issue im Repository `FreeXYZ-HalfPI/preventionsrat_GISMap` anlegt. Er validiert Thema und Pflichtfelder, begrenzt den Anfragekörper, prüft den Punkt gegen die Bezirksgrenze aus `data/boundaries.geojson` (mit 25 m Toleranz am Rand) und wendet eine Rate-Begrenzung von fünf Anfragen pro Minute und IP-Adresse an. Cloudflare setzt diese Rate-Begrenzung näherungsweise je Standort um; sie ist kein exaktes globales Kontingent.
 1. Fine-grained Token auf GitHub: nur dieses Repo, nur „Issues: Read and write“.
-2. `wrangler deploy worker/report-worker.js`, Variablen `REPO`, `ORIGIN` setzen, `wrangler secret put GH_TOKEN`.
-3. Die Worker-URL in `config/districts.json` bei `report_api` eintragen und `python3 scripts/build_map.py` ausführen.
+2. `wrangler.jsonc` enthält Ziel-Repository, den derzeitigen Karten-Ursprung (`ORIGIN`) und die Rate-Begrenzung. Falls die Karte auf eine andere Domain umzieht, muss `ORIGIN` angepasst werden. Den Token mit `wrangler secret put GH_TOKEN` setzen und mit `wrangler deploy` veröffentlichen.
+3. `scripts/build_map.py` erzeugt `worker/district-boundary.mjs` aus den aktuellen Bezirksdaten. Nach Aktualisierung der Bezirksgrenze den Worker erneut bauen und deployen. Die Worker-Route bleibt deaktiviert, bis die URL in `config/districts.json` bei `report_api` eingetragen und die Seite mit `python3 scripts/build_map.py` neu erzeugt wurde.
 
 Solange `report_api` leer ist, öffnet „Weiter zu GitHub“ das vorbefüllte GitHub-Formular (Konto nötig) und bietet „Text kopieren“ an.
 

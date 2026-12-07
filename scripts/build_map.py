@@ -63,6 +63,17 @@ def build(slug, cfg, all_cfg):
     d = ROOT / cfg["data_dir"]
     load = lambda n: load_json(d, n, slug)
     boundaries = load("boundaries.geojson")
+    if slug == "buchholz-kleefeld":
+        district_boundary = next((f["geometry"] for f in boundaries["features"]
+                                  if f["properties"].get("level") == "bezirk"), None)
+        if not district_boundary:
+            sys.exit(f"FEHLER: Bezirksgrenze fehlt in {d / 'boundaries.geojson'}")
+        worker_boundary = ROOT / "worker" / "district-boundary.mjs"
+        worker_boundary.write_text(
+            "// Generated from data/boundaries.geojson by scripts/build_map.py. Do not edit by hand.\n"
+            "export const DISTRICT_BOUNDARY = " + json.dumps(district_boundary, separators=(",", ":"), ensure_ascii=False) + ";\n",
+            encoding="utf-8",
+        )
     pois = load("pois.geojson")
     stadtteile = [f for f in boundaries["features"] if f["properties"]["level"] == "stadtteil"]
 

@@ -4,6 +4,8 @@
 
 **Karte online:** https://freexyz-halfpi.github.io/preventionsrat_GISMap/
 
+**Quellcode und öffentliche Meldungen:** https://github.com/FreeXYZ-HalfPI/preventionsrat_GISMap
+
 Interaktive GIS-Karte des Präventionsrats für den Stadtbezirk Buchholz-Kleefeld in Hannover
 (Stadtteile Groß-Buchholz, Kleefeld und Heideviertel).
 
@@ -26,6 +28,15 @@ Die Karte zeigt öffentlich zugängliche Orte, die für Prävention und Sicherhe
 Filter nach Stadtteil, Volltextsuche und eine Ortsliste sind eingebaut. Die Karte funktioniert ohne
 externen Kachel-Server: die Grundkarte (Straßen, Gebäude, Grünflächen, Gewässer) wird aus
 OpenStreetMap-Daten selbst gezeichnet.
+
+## Kartenzeichen und Cluster
+
+Nahe beieinanderliegende Orte werden abhängig von der Zoomstufe zu nummerierten Gruppen zusammengefasst. Ein Klick auf eine Gruppe zoomt näher heran; beim weiteren Hineinzoomen erscheinen die einzelnen Orte mit passenden Symbolen. Die Farben zeigen die Themenfamilie:
+
+- **Gold:** Kinder, Bildung & Soziales
+- **Rot:** Sicherheit & Gesundheit
+- **Hellgrün:** Freizeit & Natur
+- **Schwarz:** Alltag & Verkehr
 
 ## Schulwege, Licht und Zahlen
 
